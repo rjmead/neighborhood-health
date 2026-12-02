@@ -23,7 +23,18 @@ export interface SourcesConfig {
   npi: { name: string; baseUrl: string; pageLimit: number; cacheTtlSeconds: number };
   respiratory: { name: string; baseUrl: string; datasetId: string; cacheTtlSeconds: number };
   crosswalk: { name: string; url: string };
-  flags: { thresholdPercentagePoints: number };
+  flags: FlagConfig;
+}
+
+export interface FlagConfig {
+  /** Minimum |ZIP - average| (percentage points) for a higher/lower flag. */
+  thresholdPercentagePoints: number;
+  /** Hide a state average built from fewer ZCTAs than this... */
+  minStateZctas: number;
+  /** ...or from less than this share of the state's ZCTAs with PLACES data. */
+  minStateCoverage: number;
+  /** MVP age heuristic: on when at least `minLower` of `measureIds` are flagged lower. */
+  ageCaveat: { measureIds: string[]; minLower: number };
 }
 
 function readJson<T>(file: string): T {

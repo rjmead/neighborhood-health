@@ -31,6 +31,18 @@
     "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt"
   },
   "flags": {
-    "thresholdPercentagePoints": 2
+    "$comment": [
+      "Rules for the snapshot's higher/similar/lower flags (server/src/snapshot/flags.ts).",
+      "A flag is 'higher'/'lower' only if the ZIP's confidence interval excludes the comparison average AND |ZIP - average| >= thresholdPercentagePoints (both rounded to 1 decimal).",
+      "Small-state rule: a state average is hidden (and the ZIP is compared with the US instead) when it is built from fewer than minStateZctas ZCTAs, or from less than minStateCoverage of the state's ZCTAs that have PLACES data (e.g. FOODINSECU in OR, CO, SD).",
+      "Age caveat (MVP heuristic until median age is available): on when at least ageCaveat.minLower of ageCaveat.measureIds are flagged 'lower'. These measures rise steeply with age; a lower checkup rate is what separates a young population from a merely healthy one."
+    ],
+    "thresholdPercentagePoints": 2,
+    "minStateZctas": 10,
+    "minStateCoverage": 0.25,
+    "ageCaveat": {
+      "measureIds": ["BPHIGH", "DIABETES", "CHECKUP"],
+      "minLower": 3
+    }
   }
 }

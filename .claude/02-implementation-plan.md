@@ -190,6 +190,50 @@ Tests
 Exit criteria
 - curl the endpoint for the 5 test ZIPs: correct JSON, < 2 s cached.
 
+**Phase 3 notes (2026-12-01)**
+- **Code:** `server/src/snapshot/` (`flags.ts` pure rules, `build.ts` DB queries + assembly,
+  `types.ts` the facts JSON type `SnapshotFacts`). `buildApp({ db, sources?, measures?, cache?,
+  fetchJson?, snapshot? })`; `index.ts` opens `data/health.db`. NPI and respiratory start before
+  the DB work and are awaited with `Promise.allSettled`.
+- **Statuses:** 400 `{status:"invalid"}` (anything but 5 digits; ZIP+4 is rejected);
+  404 `{status:"no_zcta", zip, message}` for any 5-digit ZIP not in `zcta` (PO boxes such as
+  48106, and nonexistent ZIPs: the DB can't tell them apart). A ZCTA without PLACES data
+  (`has_places=0`, e.g. PR 00601) returns 200 with `measuresStatus:"unavailable"`, a
+  `measuresNote`, every measure `zip:null, flag:null`; providers and respiratory still load.
+- **Flag rule:** values and averages are rounded to 1 decimal first; `higher`/`lower` needs the
+  CI to exclude the average **and** |difference| ≥ `flags.thresholdPercentagePoints` (2, with a
+  float epsilon so exactly 2.0 counts). A missing CI bound means only the gap decides. No ZIP
+  value → `flag:null, comparedTo:null`.
+- **Small-state rule** (`flags.minStateZctas` 10, `flags.minStateCoverage` 0.25): a state average
+  is hidden (`state:null`, `stateNote` says why) if built from < 10 ZCTAs or < 25% of the state's
+  ZCTAs with PLACES data. In the real DB this hides FOODINSECU for OR (3 ZCTAs), CO (5) and
+  SD (15 of 362); every other state/measure passes (smallest: DC 29). Those ZIPs are compared
+  with the US (`comparedTo:"us"`). In the fixture DB every state has 1 ZCTA, so fixture
+  snapshots all compare with the US.
+- **Age caveat** (`flags.ageCaveat`): on when **all 3 of BPHIGH, DIABETES, CHECKUP** are flagged
+  `lower`. Blood pressure and diabetes fall with a younger population, but a healthy older area
+  also has them lower; a lower checkup rate is what separates young adults. Real DB: 48104 on
+  (−15.9, −6.5, −7.6 vs MI), 10025 off (BPHIGH and DIABETES lower, CHECKUP 80.5 vs 80.3
+  similar), 42223 on (Fort Campbell), 19102 on (Center City), 59317 off. Adding OBESITY or LPA
+  would have turned 10025 on.
+- **42223 FOODINSECU:** missing in the 2025 release (fixture snapshot: `zip:null`), but the real
+  DB fills it from the 2024 release (19.9, 2022 data), so the live 42223 has
+  `dataYears.mixedReleases:true` and two PLACES entries in `sources[]`. The TN FOODINSECU average
+  spans "2022–2023" for the same reason.
+- **Facts JSON for Phase 4/5:** `measures[].{zip,state,us,comparedTo,difference,flag}`,
+  `dataYears.{zipYears,zipReleases,mixedReleases,note}`, `place.note` for cross-state ZCTAs,
+  `providers.note` ("registrations, not capacity"; `capped` → "N+"), `respiratory.illnesses.*.scope`
+  plus a ready-made `respiratory.note`, `ageCaveat.{on,lowerMeasures,rule}`, `caveats[]`,
+  `sources[]` (name, url, period). External sections are `{status:"unavailable", error}` on
+  failure or when CDC has no rows (PR). Every number is either 1-decimal or a count, so the
+  Phase 5 number validator can match against this JSON. The summarizer should ignore
+  `fetchedAt`/`generatedAt` and the `rule`/`description` strings.
+- **Timing (live, built server):** uncached 0.46–0.73 s (NPI dominates); cached 3–5 ms.
+  `GET /api/health` reports `db`, the latest `ingest_run`, ZCTA totals (33,791 / 32,520 with
+  PLACES) and cache entries.
+- Snapshot tests live in `server/test/__snapshots__/snapshot.test.ts.snap`; re-run
+  `npx vitest run -u` in `server/` after an intended change to the facts JSON.
+
 ---
 
 ## Phase 4 — Web UI with template summary (M–L)
@@ -271,7 +315,7 @@ Exit criteria = **MVP done**: every item in overview §9 checked off.
 - [x] P0 Setup & fixtures
 - [x] P1 PLACES ingest & aggregates
 - [x] P2 NPI + CDC respiratory trends with cache
-- [ ] P3 Snapshot builder & API
+- [x] P3 Snapshot builder & API
 - [ ] P4 Web UI + template summary
 - [ ] P5 AI summary + evals
 - [ ] P6 Hardening — MVP done
