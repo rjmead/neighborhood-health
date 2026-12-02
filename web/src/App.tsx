@@ -1,33 +1,43 @@
-import { useEffect, useState } from 'react';
-
-type HealthState =
-  | { status: 'loading' }
-  | { status: 'ok'; body: unknown }
-  | { status: 'error'; message: string };
+import { HomePage } from './components/HomePage';
+import { Link } from './components/Link';
+import { SearchForm } from './components/SearchForm';
+import { SnapshotPage } from './components/SnapshotPage';
+import { matchRoute, usePath } from './router';
 
 export function App() {
-  const [health, setHealth] = useState<HealthState>({ status: 'loading' });
-
-  useEffect(() => {
-    fetch('/api/health')
-      .then(async (res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        setHealth({ status: 'ok', body: await res.json() });
-      })
-      .catch((err: unknown) => {
-        setHealth({ status: 'error', message: err instanceof Error ? err.message : String(err) });
-      });
-  }, []);
-
+  const route = matchRoute(usePath());
   return (
-    <main style={{ fontFamily: 'system-ui, sans-serif', maxWidth: 640, margin: '3rem auto', padding: '0 16px' }}>
-      <h1>Neighborhood Health Snapshot — coming soon</h1>
-      <p>
-        API status:{' '}
-        {health.status === 'loading' && 'checking…'}
-        {health.status === 'ok' && <code>{JSON.stringify(health.body)}</code>}
-        {health.status === 'error' && <span>unavailable ({health.message})</span>}
-      </p>
-    </main>
+    <>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <header className="site-header">
+        <div className="site-header__inner">
+          <Link href="/" className="brand">
+            Neighborhood Health Snapshot
+          </Link>
+          {route.name !== 'home' && <SearchForm key={route.name === 'zip' ? route.zip : 'x'} compact />}
+        </div>
+      </header>
+      <main id="main" className="container">
+        {route.name === 'home' && <HomePage />}
+        {route.name === 'zip' && <SnapshotPage key={route.zip} zip={route.zip} />}
+        {route.name === 'not_found' && (
+          <div className="status-page status-page--left">
+            <h1 id="page-title" tabIndex={-1}>
+              Page not found
+            </h1>
+            <p>
+              <Link href="/">Go to the ZIP search</Link>
+            </p>
+          </div>
+        )}
+      </main>
+      <footer className="site-footer">
+        <div className="container">
+          Data: CDC PLACES, CMS NPI Registry, CDC NSSP, US Census. Not medical advice.
+        </div>
+      </footer>
+    </>
   );
 }

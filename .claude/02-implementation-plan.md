@@ -252,6 +252,48 @@ Exit criteria
 - All 5 test ZIPs render correctly; error states look intentional.
 - Screenshot of 48104 and one rural ZIP saved to `.claude/screens/`.
 
+**Phase 4 notes (2026-12-01)**
+- **Template summary lives on the server:** `server/src/summary/template.ts` (`templateSummary(facts)` →
+  `{ source: "template", paragraphs: [measures, right now], highlights: ≤3 }`). `SnapshotFacts` gained a
+  `summary: SnapshotSummary` field (`source: "template" | "ai"`); `SummaryInput` = the facts without `summary`.
+  It is set at the end of `buildSnapshot` (`server/src/snapshot/build.ts`, marked with a Phase 5 comment).
+  **Phase 5 plugs in there** (or wraps it in `api.ts`): call the AI, validate, fall back to `templateSummary`.
+- **Shared wording rules:** `server/src/summary/rules.ts` has `BANNED_PHRASES`, `findBannedPhrases`, `numbersIn`,
+  `factNumbers` (every number in the facts JSON, values and strings, ignoring `generatedAt`/`fetchedAt`/`rule`/
+  `description`/`url`/`summary`) and `unknownNumbers`. Reuse them in the Phase 5 validator. Numbers are normalized
+  (`26` = `26.0`, signs dropped). Dates are written as "November 21, 2026" (the digits are still in `weekEnd`).
+  `server/test/summary.test.ts` checks every fixture ZIP and branch for banned phrases, unknown numbers,
+  ≤ 120 words and ≤ 3 highlights.
+- **Template content:** a comparison sentence per basis ("Compared with the Michigan average" / "the US average"),
+  `higherMeans`-aware wording ("Fewer adults had an annual checkup"; ACCESS2 reads "uninsurance"), "every health
+  measure was similar" when nothing is flagged, the age caveat when `ageCaveat.on`, the survey years, and each
+  illness's level + trend grouped by scope (county / "statewide in …"). Highlights: High/Very High respiratory
+  activity first, then flagged measures by |difference|.
+- **Types are shared, not copied:** `server/src/snapshot/types.ts` now has **no imports** (`Flag`, `AgeCaveat`,
+  `Illness`, `Activity`, `IllnessActivity` moved there; `flags.ts` and `respiratory.ts` re-export them). The web
+  imports it type-only via `web/src/types.ts`, and imports `server/src/summary/states.ts` (state names, also
+  import-free) as a value. Keep both files import-free or the web typecheck will pull in Node code.
+- **Web:** tiny history router (`web/src/router.ts`, no dependency), routes `/` and `/zip/:zip`; plain CSS
+  (`web/src/styles.css`), neutral grays plus one blue for links/focus; arrows always come with text. The measures
+  table becomes stacked cards below 640px. Data-year labels: the most common year goes in each column header, cells
+  that differ get their own label, and every ZIP cell is labelled when `dataYears.note` is set (PA/KY, mixed
+  years). Hidden state averages show "—" with a numbered footnote (`stateNote`, deduped). Client-side validation
+  catches invalid ZIPs before any request. Formatting helpers are tested in `web/src/format.test.ts`; the root
+  `npm test` runs both workspaces.
+- **No live ZIP shows a US-basis comparison:** the only hidden state averages (FOODINSECU in OR/CO/SD) have no ZIP
+  value either, so "vs US average" in the table appears only with the fixture DB. 57104 (SD) shows the footnote.
+- **Screenshots:** `.claude/screens/zip-48104-desktop.png`, `zip-59317-desktop.png`, `zip-48104-mobile.png` (390px),
+  `zip-48106-no-zcta.png`. Edge's `--headless --screenshot` can't render below a ~500px viewport, so these were
+  taken through Edge's DevTools protocol (device-metrics override, full page) with a small Node script; nothing
+  installed.
+- `.claude/launch.json` runs `npm run dev` (port 5400) for the desktop app's preview tool.
+- **API port is `API_PORT` (default 5401), not `PORT`** (fixed during review). The desktop
+  preview runner sets `PORT=5400` for the web app; the API also read `PORT`, started on 5400,
+  and every `/api` call got a 502. `vite.config.ts` already proxied to `API_PORT`. Preview
+  config: `neighborhood-health` in the workspace-level `D:\Code\AI Workspace\.claude\launch.json`
+  (the preview tool reads that file, not `neighborhood-health/.claude/launch.json`).
+- Browser back/forward verified in the preview (search → snapshot → back → forward).
+
 ---
 
 ## Phase 5 — AI summary (M)
@@ -316,6 +358,6 @@ Exit criteria = **MVP done**: every item in overview §9 checked off.
 - [x] P1 PLACES ingest & aggregates
 - [x] P2 NPI + CDC respiratory trends with cache
 - [x] P3 Snapshot builder & API
-- [ ] P4 Web UI + template summary
+- [x] P4 Web UI + template summary
 - [ ] P5 AI summary + evals
 - [ ] P6 Hardening — MVP done

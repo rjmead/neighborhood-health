@@ -399,6 +399,18 @@ exports[`GET /api/snapshot/:zip (fixture DB, fake sources) > snapshot for 10025 
       "url": "https://data.cdc.gov/d/rdmq-nq56",
     },
   ],
+  "summary": {
+    "highlights": [
+      "Depression: 18.7% vs 23.4% US average",
+      "Obesity: 18.3% vs 22.1% US average",
+      "Annual checkup: 80.5% vs 77% US average",
+    ],
+    "paragraphs": [
+      "Compared with the US average, adults in ZIP 10025 had lower rates of obesity, depression and frequent mental distress, and higher rates of high blood pressure. More adults had an annual checkup. The other measures were similar. These are modeled estimates from 2023 survey data.",
+      "For the week ending November 21, 2026, CDC emergency department data showed: statewide in New York, flu, COVID-19 and RSV activity was Low and increasing.",
+    ],
+    "source": "template",
+  },
   "zcta": "10025",
   "zip": "10025",
 }
@@ -801,6 +813,18 @@ exports[`GET /api/snapshot/:zip (fixture DB, fake sources) > snapshot for 42223 
       "url": "https://data.cdc.gov/d/rdmq-nq56",
     },
   ],
+  "summary": {
+    "highlights": [
+      "Flu activity: High and increasing (Montgomery County, week ending November 21, 2026)",
+      "Obesity: 34% vs 22.1% US average",
+      "Annual checkup: 67.7% vs 77% US average",
+    ],
+    "paragraphs": [
+      "Compared with the US average, adults in ZIP 42223 had lower rates of diabetes and high blood pressure, and higher rates of obesity, depression, frequent mental distress, smoking and uninsurance. Fewer adults had an annual checkup. Physical inactivity was similar. Some of these differences may partly reflect a young adult population; PLACES estimates are not age-adjusted. These are modeled estimates from 2023 survey data.",
+      "For the week ending November 21, 2026, CDC emergency department data showed: in Montgomery County, flu activity was High and increasing, COVID-19 activity was Moderate and increasing, and RSV activity was Low and steady.",
+    ],
+    "source": "template",
+  },
   "zcta": "42223",
   "zip": "42223",
 }
@@ -1208,6 +1232,18 @@ exports[`GET /api/snapshot/:zip (fixture DB, fake sources) > snapshot for 48104 
       "url": "https://data.cdc.gov/d/rdmq-nq56",
     },
   ],
+  "summary": {
+    "highlights": [
+      "Depression: 31% vs 23.4% US average",
+      "Annual checkup: 72.6% vs 77% US average",
+      "High blood pressure: 20.5% vs 24.6% US average",
+    ],
+    "paragraphs": [
+      "Compared with the US average, adults in ZIP 48104 had lower rates of high blood pressure, and higher rates of obesity, depression, frequent mental distress and food insecurity. Fewer adults had an annual checkup. The other measures were similar. These are modeled estimates from 2023 survey data.",
+      "For the week ending November 21, 2026, CDC emergency department data showed: in Washtenaw County, flu, COVID-19 and RSV activity was Low and increasing.",
+    ],
+    "source": "template",
+  },
   "zcta": "48104",
   "zip": "48104",
 }
@@ -1612,6 +1648,18 @@ exports[`GET /api/snapshot/:zip (fixture DB, fake sources) > snapshot for 59317 
       "url": "https://data.cdc.gov/d/rdmq-nq56",
     },
   ],
+  "summary": {
+    "highlights": [
+      "High blood pressure: 36.3% vs 24.6% US average",
+      "Obesity: 30.7% vs 22.1% US average",
+      "Current smoking: 13.6% vs 8.8% US average",
+    ],
+    "paragraphs": [
+      "Compared with the US average, adults in ZIP 59317 had lower rates of food insecurity, and higher rates of diabetes, obesity, high blood pressure and smoking. The other measures were similar. These are modeled estimates from 2023 survey data.",
+      "For the week ending November 21, 2026, CDC emergency department data showed: in Powder River County, flu activity was Very Low (too little data for a trend); statewide in Montana, COVID-19 and RSV activity was Low and increasing.",
+    ],
+    "source": "template",
+  },
   "zcta": "59317",
   "zip": "59317",
 }

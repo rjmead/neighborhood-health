@@ -1,6 +1,7 @@
 import type { FlagConfig } from '../config.js';
+import type { AgeCaveat, Flag } from './types.js';
 
-export type Flag = 'higher' | 'similar' | 'lower';
+export type { AgeCaveat, Flag };
 
 /** Rounds to 1 decimal, the precision PLACES publishes. Every number in the facts JSON uses it. */
 export function round1(n: number): number {
@@ -49,15 +50,6 @@ export function stateAverageHiddenReason(
     return `State average hidden: only ${zctaCount} of the state's ${stateZctasWithData} ZCTAs have this measure.`;
   }
   return null;
-}
-
-export interface AgeCaveat {
-  on: boolean;
-  /** Age-linked measures flagged lower than their comparison average. */
-  lowerMeasures: string[];
-  /** The configured age-linked measure set. */
-  checkedMeasures: string[];
-  rule: string;
 }
 
 /** MVP age heuristic: on when at least `minLower` of the age-linked measures are flagged lower. */

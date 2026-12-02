@@ -1,5 +1,43 @@
-import type { Activity, Illness, IllnessActivity } from '../sources/respiratory.js';
-import type { AgeCaveat, Flag } from './flags.js';
+/**
+ * Facts JSON types. This module has no imports (type or value) on purpose: the web app
+ * imports it directly (type-only), so it must stay free of server/Node dependencies.
+ */
+
+export type Flag = 'higher' | 'similar' | 'lower';
+
+export interface AgeCaveat {
+  on: boolean;
+  /** Age-linked measures flagged lower than their comparison average. */
+  lowerMeasures: string[];
+  /** The configured age-linked measure set. */
+  checkedMeasures: string[];
+  rule: string;
+}
+
+export type Illness = 'flu' | 'covid' | 'rsv';
+
+export interface Activity {
+  /** CDC's label, e.g. "Very Low" … "Very High", or "Data Unavailable". */
+  level: string;
+  /** CDC's label, e.g. "Increasing", "Decreasing", "Sparse", "Data Unavailable". */
+  trend: string;
+}
+
+export interface IllnessActivity extends Activity {
+  /** Where the value comes from: the ZIP's county (its Health Service Area) or the whole state. */
+  scope: 'county' | 'state';
+}
+
+/**
+ * Plain-language summary of the facts. Phase 4 builds it from rules (source "template");
+ * Phase 5 adds an AI summary with the same shape (source "ai") and falls back to the template.
+ */
+export interface SnapshotSummary {
+  source: 'template' | 'ai';
+  paragraphs: string[];
+  /** Up to 3 short stand-out bullets. */
+  highlights: string[];
+}
 
 /**
  * The facts JSON returned by GET /api/snapshot/:zip and fed to the Phase 5 summarizer.
@@ -23,8 +61,13 @@ export interface SnapshotFacts {
   respiratory: RespiratorySection;
   caveats: string[];
   sources: SourceRef[];
+  /** Plain-language summary built from the facts above (never from raw data). */
+  summary: SnapshotSummary;
   generatedAt: string;
 }
+
+/** The facts without the summary: the input to every summarizer. */
+export type SummaryInput = Omit<SnapshotFacts, 'summary'>;
 
 export interface PlaceFacts {
   state: string;

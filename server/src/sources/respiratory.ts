@@ -1,6 +1,9 @@
 import type { SourcesConfig } from '../config.js';
 import { fetchJson, type FetchOptions } from '../http.js';
 import type { Cache } from './cache.js';
+import type { Activity, Illness, IllnessActivity } from '../snapshot/types.js';
+
+export type { Activity, Illness, IllnessActivity };
 
 /**
  * CDC NSSP "ED Visit Trajectories by State and Sub State Regions" (data.cdc.gov rdmq-nq56).
@@ -23,8 +26,7 @@ export interface NsspRow {
   ed_rsv_level?: string;
 }
 
-export const ILLNESSES = ['flu', 'covid', 'rsv'] as const;
-export type Illness = (typeof ILLNESSES)[number];
+export const ILLNESSES = ['flu', 'covid', 'rsv'] as const satisfies readonly Illness[];
 
 const COLUMNS: Record<Illness, { level: keyof NsspRow; trend: keyof NsspRow }> = {
   flu: { level: 'ed_flu_level', trend: 'ed_trends_influenza' },
@@ -34,18 +36,6 @@ const COLUMNS: Record<Illness, { level: keyof NsspRow; trend: keyof NsspRow }> =
 
 /** Levels that mean "no usable county value": fall back to the state. */
 const UNUSABLE = new Set(['', 'Data Unavailable', 'Limited Data']);
-
-export interface Activity {
-  /** CDC's label, e.g. "Very Low" … "Very High", or "Data Unavailable". */
-  level: string;
-  /** CDC's label, e.g. "Increasing", "Decreasing", "Sparse", "Data Unavailable". */
-  trend: string;
-}
-
-export interface IllnessActivity extends Activity {
-  /** Where the value comes from: the ZIP's county (its Health Service Area) or the whole state. */
-  scope: 'county' | 'state';
-}
 
 export interface RespiratoryActivity {
   /** Week the data describes (week ending, YYYY-MM-DD). */

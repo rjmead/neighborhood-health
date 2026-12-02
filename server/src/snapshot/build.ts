@@ -4,6 +4,7 @@ import type { FetchOptions } from '../http.js';
 import type { Cache, CacheHit } from '../sources/cache.js';
 import { getProviderCounts, type ProviderCounts } from '../sources/npi.js';
 import { getRespiratoryActivity, type RespiratoryActivity } from '../sources/respiratory.js';
+import { templateSummary } from '../summary/template.js';
 import { ageCaveat, flagMeasure, round1, stateAverageHiddenReason, type Flag } from './flags.js';
 import type {
   Average,
@@ -14,6 +15,7 @@ import type {
   SnapshotFacts,
   SnapshotResult,
   SourceRef,
+  SummaryInput,
 } from './types.js';
 
 export interface SnapshotDeps {
@@ -295,7 +297,7 @@ export async function buildSnapshot(rawZip: string, deps: SnapshotDeps): Promise
   const multiState = row.multi_state === 1;
   const landShare = Math.round(row.land_share * 100) / 100;
 
-  const facts: SnapshotFacts = {
+  const base: SummaryInput = {
     schemaVersion: 1,
     zip: row.zcta,
     zcta: row.zcta,
@@ -333,6 +335,9 @@ export async function buildSnapshot(rawZip: string, deps: SnapshotDeps): Promise
     sources: [],
     generatedAt: now().toISOString(),
   };
-  facts.sources = sourceRefs(deps.sources, measures, providers, respiratory);
+  base.sources = sourceRefs(deps.sources, measures, providers, respiratory);
+  // Phase 5: replace templateSummary with the AI summarizer (which falls back to the template).
+  const { generatedAt, ...rest } = base;
+  const facts: SnapshotFacts = { ...rest, summary: templateSummary(base), generatedAt };
   return { status: 'ok', facts };
 }
