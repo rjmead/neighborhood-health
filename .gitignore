@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# local data: SQLite DB + raw downloads
+data/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+*.tsbuildinfo
+coverage/
+
+# logs / OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# local Claude settings
+.claude/settings.local.json

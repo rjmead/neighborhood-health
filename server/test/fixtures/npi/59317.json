@@ -1,0 +1,1060 @@
+{
+  "_fixture": {
+    "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&postal_code=59317&limit=200",
+    "fetchedAt": "2026-12-02T00:25:02.166Z",
+    "trimmed": "Each result keeps only number, enumeration_type, selected basic fields, addresses (purpose/city/state/postal_code), practiceLocations, taxonomies (code/desc/primary/state). Dropped: identifiers, other_names, endpoints, street lines, phone/fax."
+  },
+  "result_count": 26,
+  "results": [
+    {
+      "number": "1770835340",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "ABBEY",
+        "last_name": "BARNHART",
+        "credential": "PA-C",
+        "status": "A",
+        "enumeration_date": "2012-10-08",
+        "last_updated": "2021-12-28",
+        "sole_proprietor": "NO"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "363A00000X",
+          "desc": "Physician Assistant",
+          "primary": false,
+          "state": "MT"
+        },
+        {
+          "code": "363A00000X",
+          "desc": "Physician Assistant",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1346614880",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "BIGHORN VALLEY HEALTH CENTER INCORPORATED",
+        "status": "A",
+        "enumeration_date": "2015-11-20",
+        "last_updated": "2023-10-06"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "MILES CITY",
+          "state": "MT",
+          "postal_code": "59301",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "HARDIN",
+          "state": "MT",
+          "postal_code": "590341802",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [
+        {
+          "city": "FORSYTH",
+          "state": "MT",
+          "postal_code": "593279030"
+        },
+        {
+          "city": "COLSTRIP",
+          "state": "MT",
+          "postal_code": "593239562"
+        },
+        {
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317"
+        }
+      ],
+      "taxonomies": [
+        {
+          "code": "261QF0050X",
+          "desc": "Clinic/Center, Family Planning, Non-Surgical",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1669795647",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "BROADUS FOODS, INC",
+        "status": "A",
+        "enumeration_date": "2010-03-05",
+        "last_updated": "2022-02-15"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170549",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170549",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "3336C0003X",
+          "desc": "Pharmacy, Community/Retail Pharmacy",
+          "primary": false,
+          "state": "MT"
+        },
+        {
+          "code": "3336L0003X",
+          "desc": "Pharmacy, Long Term Care Pharmacy",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "333600000X",
+          "desc": "Pharmacy",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1265605398",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "EASTERN MONTANA HEALTH COMPANY",
+        "status": "A",
+        "enumeration_date": "2008-04-09",
+        "last_updated": "2008-04-09"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "261QR1300X",
+          "desc": "Clinic/Center, Rural Health",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1760821136",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "KRISTINE",
+        "last_name": "ELGIN",
+        "credential": "PT",
+        "status": "A",
+        "enumeration_date": "2013-06-19",
+        "last_updated": "2024-04-01",
+        "sole_proprietor": "YES"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593177525",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593177525",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "225100000X",
+          "desc": "Physical Therapist",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1952550535",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "JESSE AMBULANCE SERVICE",
+        "status": "A",
+        "enumeration_date": "2008-09-18",
+        "last_updated": "2008-09-18"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170236",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170000",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "341600000X",
+          "desc": "Ambulance",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1437511821",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "JESSE AMBULANCE SERVICE LLC",
+        "status": "A",
+        "enumeration_date": "2016-03-24",
+        "last_updated": "2016-03-24"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170041",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "3416L0300X",
+          "desc": "Ambulance, Land Transport",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1063234649",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "CRESSI",
+        "last_name": "JOHNSON",
+        "credential": "PhD",
+        "status": "A",
+        "enumeration_date": "2024-10-25",
+        "last_updated": "2024-10-25",
+        "sole_proprietor": "YES"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170634",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170634",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "171400000X",
+          "desc": "Health & Wellness Coach",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1316953102",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "LARRY'S IGA PHARMACY",
+        "status": "A",
+        "enumeration_date": "2006-07-31",
+        "last_updated": "2020-08-22"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "3336C0003X",
+          "desc": "Pharmacy, Community/Retail Pharmacy",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1295654713",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "MORGAN",
+        "last_name": "MOBLEY",
+        "status": "A",
+        "enumeration_date": "2026-07-10",
+        "last_updated": "2026-07-10",
+        "sole_proprietor": "NO"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "163W00000X",
+          "desc": "Registered Nurse",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1396052379",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "JACI",
+        "last_name": "PHILLIPS",
+        "credential": "FNP-BC",
+        "status": "A",
+        "enumeration_date": "2010-09-11",
+        "last_updated": "2015-03-05",
+        "sole_proprietor": "NO"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "363LF0000X",
+          "desc": "Nurse Practitioner, Family",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1629274998",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY",
+        "status": "A",
+        "enumeration_date": "2007-06-25",
+        "last_updated": "2009-07-06"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170210",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170210",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "251K00000X",
+          "desc": "Public Health or Welfare",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1386611747",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY",
+        "status": "A",
+        "enumeration_date": "2006-03-03",
+        "last_updated": "2021-07-08"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170719",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170719",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "225100000X",
+          "desc": "Physical Therapist",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "314000000X",
+          "desc": "Skilled Nursing Facility",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1295319325",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY",
+        "status": "A",
+        "enumeration_date": "2021-05-05",
+        "last_updated": "2021-05-05"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "261QR1300X",
+          "desc": "Clinic/Center, Rural Health",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1104495720",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY",
+        "status": "A",
+        "enumeration_date": "2021-06-18",
+        "last_updated": "2024-07-23"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593179502",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170200",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "3416L0300X",
+          "desc": "Ambulance, Land Transport",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1801234141",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY",
+        "status": "A",
+        "enumeration_date": "2013-06-10",
+        "last_updated": "2023-11-27"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170200",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "261QP2000X",
+          "desc": "Clinic/Center, Physical Therapy",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "261QM1300X",
+          "desc": "Clinic/Center, Multi-Specialty",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1851791750",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY",
+        "status": "A",
+        "enumeration_date": "2014-08-27",
+        "last_updated": "2025-02-06"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170489",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "207Q00000X",
+          "desc": "Family Medicine",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "261QH0100X",
+          "desc": "Clinic/Center, Health Services",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1336572775",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER COUNTY DISTRICT HIGH SCHOOL",
+        "status": "A",
+        "enumeration_date": "2013-08-20",
+        "last_updated": "2013-08-20"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170500",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170500",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "251300000X",
+          "desc": "Local Education Agency (LEA)",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1376606517",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "POWDER RIVER PUBLICHEALTH",
+        "status": "A",
+        "enumeration_date": "2006-12-19",
+        "last_updated": "2020-08-22"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170210",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170210",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "163WC1500X",
+          "desc": "Registered Nurse, Community Health",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1114428133",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "KYLIE",
+        "last_name": "RANDALL",
+        "credential": "OT",
+        "status": "A",
+        "enumeration_date": "2018-02-25",
+        "last_updated": "2021-06-15",
+        "sole_proprietor": "NO"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593177504",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BOZEMAN",
+          "state": "MT",
+          "postal_code": "597187557",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [
+        {
+          "city": "BOZEMAN",
+          "state": "MT",
+          "postal_code": "597158813"
+        }
+      ],
+      "taxonomies": [
+        {
+          "code": "225X00000X",
+          "desc": "Occupational Therapist",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1720078496",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "RHONDA",
+        "last_name": "ROSENCRANZ",
+        "credential": "MPT",
+        "status": "A",
+        "enumeration_date": "2005-10-25",
+        "last_updated": "2020-01-23",
+        "sole_proprietor": "NO"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROOKSVILLE",
+          "state": "FL",
+          "postal_code": "346018906",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593177504",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [
+        {
+          "city": "BROOKSVILLE",
+          "state": "FL",
+          "postal_code": "346018906"
+        }
+      ],
+      "taxonomies": [
+        {
+          "code": "2251X0800X",
+          "desc": "Physical Therapist, Orthopedic",
+          "primary": false,
+          "state": "FL"
+        },
+        {
+          "code": "225100000X",
+          "desc": "Physical Therapist",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1003392093",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "HAILEY",
+        "last_name": "RYLE",
+        "credential": "DPT",
+        "status": "A",
+        "enumeration_date": "2018-07-13",
+        "last_updated": "2026-07-15",
+        "sole_proprietor": "NO"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BELLE CHASSE",
+          "state": "LA",
+          "postal_code": "700371006",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BELLE CHASSE",
+          "state": "LA",
+          "postal_code": "700371006",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [
+        {
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170719"
+        },
+        {
+          "city": "WEST JORDAN",
+          "state": "UT",
+          "postal_code": "840889010"
+        }
+      ],
+      "taxonomies": [
+        {
+          "code": "225100000X",
+          "desc": "Physical Therapist",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1760768873",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "JAMI JO",
+        "last_name": "SCHROEDER",
+        "credential": "Pharm.D.",
+        "status": "A",
+        "enumeration_date": "2011-11-02",
+        "last_updated": "2019-09-26",
+        "sole_proprietor": "YES"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170549",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "183500000X",
+          "desc": "Pharmacist",
+          "primary": true,
+          "state": "WY"
+        }
+      ]
+    },
+    {
+      "number": "1831075308",
+      "enumeration_type": "NPI-1",
+      "basic": {
+        "first_name": "CHERIE",
+        "last_name": "STACHEY",
+        "credential": "RN",
+        "status": "A",
+        "enumeration_date": "2025-08-12",
+        "last_updated": "2025-08-12",
+        "sole_proprietor": "YES"
+      },
+      "addresses": [
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593179555",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593179555",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "163WW0000X",
+          "desc": "Registered Nurse, Wound Care",
+          "primary": true,
+          "state": "MT"
+        }
+      ]
+    },
+    {
+      "number": "1902429442",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "THE BODY SHOP PHYSICAL THERAPY",
+        "status": "A",
+        "enumeration_date": "2020-05-19",
+        "last_updated": "2024-04-15"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "59317",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BIDDLE",
+          "state": "MT",
+          "postal_code": "593149511",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "261QP2000X",
+          "desc": "Clinic/Center, Physical Therapy",
+          "primary": true,
+          "state": null
+        }
+      ]
+    },
+    {
+      "number": "1245775691",
+      "enumeration_type": "NPI-2",
+      "basic": {
+        "organization_name": "TRI-COUNTY SPECIAL EDUCATION COOPERATIVE",
+        "status": "A",
+        "enumeration_date": "2016-12-21",
+        "last_updated": "2022-01-07"
+      },
+      "addresses": [
+        {
+          "address_purpose": "LOCATION",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170718",
+          "country_code": "US"
+        },
+        {
+          "address_purpose": "MAILING",
+          "city": "BROADUS",
+          "state": "MT",
+          "postal_code": "593170718",
+          "country_code": "US"
+        }
+      ],
+      "practiceLocations": [],
+      "taxonomies": [
+        {
+          "code": "103T00000X",
+          "desc": "Psychologist",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "225X00000X",
+          "desc": "Occupational Therapist",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "2355S0801X",
+          "desc": "Specialist/Technologist, Speech-Language Assistant",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "235Z00000X",
+          "desc": "Speech-Language Pathologist,  ",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "251300000X",
+          "desc": "Local Education Agency (LEA)",
+          "primary": false,
+          "state": null
+        },
+        {
+          "code": "225100000X",
+          "desc": "Physical Therapist",
+          "primary": true,
+          "state": null
+        }
+      ]
+    }
+  ]
+}

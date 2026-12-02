@@ -1,0 +1,249 @@
+{
+  "fetchedAt": "2026-12-02T00:25:02.166Z",
+  "userAgent": "neighborhood-health-dev/0.1",
+  "measures": [
+    "DIABETES",
+    "OBESITY",
+    "BPHIGH",
+    "DEPRESSION",
+    "MHLTH",
+    "CSMOKING",
+    "LPA",
+    "ACCESS2",
+    "CHECKUP",
+    "FOODINSECU"
+  ],
+  "zips": [
+    {
+      "zip": "10025",
+      "category": "urban",
+      "place": "Upper West Side, Manhattan, New York, NY",
+      "verified": true,
+      "problem": null,
+      "crosswalk": {
+        "rows": 1,
+        "states": [
+          "NY"
+        ],
+        "counties": [
+          {
+            "countyGeoid": "36061",
+            "county": "New York County",
+            "state": "NY",
+            "areaLandPart": 2302133
+          }
+        ]
+      },
+      "places": {
+        "rows": 10,
+        "population": 95424,
+        "missingMeasures": [],
+        "year": "2023"
+      },
+      "npi": {
+        "resultCount": 200,
+        "withLocationAddressInZip": 130
+      },
+      "fluviewStates": [
+        "NY"
+      ]
+    },
+    {
+      "zip": "59317",
+      "category": "rural",
+      "place": "Broadus, Powder River County, MT",
+      "verified": true,
+      "problem": null,
+      "crosswalk": {
+        "rows": 1,
+        "states": [
+          "MT"
+        ],
+        "counties": [
+          {
+            "countyGeoid": "30075",
+            "county": "Powder River County",
+            "state": "MT",
+            "areaLandPart": 3640599652
+          }
+        ]
+      },
+      "places": {
+        "rows": 10,
+        "population": 1045,
+        "missingMeasures": [],
+        "year": "2023"
+      },
+      "npi": {
+        "resultCount": 26,
+        "withLocationAddressInZip": 24
+      },
+      "fluviewStates": [
+        "MT"
+      ]
+    },
+    {
+      "zip": "48104",
+      "category": "college-town",
+      "place": "Ann Arbor, MI (University of Michigan)",
+      "verified": true,
+      "problem": null,
+      "crosswalk": {
+        "rows": 1,
+        "states": [
+          "MI"
+        ],
+        "counties": [
+          {
+            "countyGeoid": "26161",
+            "county": "Washtenaw County",
+            "state": "MI",
+            "areaLandPart": 20188963
+          }
+        ]
+      },
+      "places": {
+        "rows": 10,
+        "population": 41588,
+        "missingMeasures": [],
+        "year": "2023"
+      },
+      "npi": {
+        "resultCount": 200,
+        "withLocationAddressInZip": 152
+      },
+      "fluviewStates": [
+        "MI"
+      ]
+    },
+    {
+      "zip": "42223",
+      "category": "cross-state",
+      "place": "Fort Campbell, KY/TN (Army post on the state line)",
+      "verified": true,
+      "problem": null,
+      "crosswalk": {
+        "rows": 2,
+        "states": [
+          "KY",
+          "TN"
+        ],
+        "counties": [
+          {
+            "countyGeoid": "21047",
+            "county": "Christian County",
+            "state": "KY",
+            "areaLandPart": 25233712
+          },
+          {
+            "countyGeoid": "47125",
+            "county": "Montgomery County",
+            "state": "TN",
+            "areaLandPart": 31013818
+          }
+        ]
+      },
+      "places": {
+        "rows": 9,
+        "population": 20135,
+        "missingMeasures": [
+          "FOODINSECU"
+        ],
+        "year": "2023"
+      },
+      "npi": {
+        "resultCount": 200,
+        "withLocationAddressInZip": 171
+      },
+      "fluviewStates": [
+        "KY",
+        "TN"
+      ]
+    },
+    {
+      "zip": "48106",
+      "category": "no-zcta",
+      "place": "Ann Arbor, MI (PO-box-only ZIP)",
+      "uspsState": "MI",
+      "verified": true,
+      "problem": null,
+      "crosswalk": {
+        "rows": 0,
+        "states": [],
+        "counties": []
+      },
+      "places": {
+        "rows": 0,
+        "population": null,
+        "missingMeasures": [
+          "DIABETES",
+          "OBESITY",
+          "BPHIGH",
+          "DEPRESSION",
+          "MHLTH",
+          "CSMOKING",
+          "LPA",
+          "ACCESS2",
+          "CHECKUP",
+          "FOODINSECU"
+        ],
+        "year": null
+      },
+      "npi": {
+        "resultCount": 200,
+        "withLocationAddressInZip": 54
+      },
+      "fluviewStates": [
+        "MI"
+      ]
+    }
+  ],
+  "fluview": [
+    {
+      "state": "KY",
+      "result": 1,
+      "message": "success",
+      "rows": 9,
+      "firstEpiweek": 202638,
+      "lastEpiweek": 202646,
+      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+    },
+    {
+      "state": "MI",
+      "result": 1,
+      "message": "success",
+      "rows": 9,
+      "firstEpiweek": 202638,
+      "lastEpiweek": 202646,
+      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+    },
+    {
+      "state": "MT",
+      "result": 1,
+      "message": "success",
+      "rows": 9,
+      "firstEpiweek": 202638,
+      "lastEpiweek": 202646,
+      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+    },
+    {
+      "state": "NY",
+      "result": 1,
+      "message": "success",
+      "rows": 6,
+      "firstEpiweek": 202640,
+      "lastEpiweek": 202645,
+      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+    },
+    {
+      "state": "TN",
+      "result": 1,
+      "message": "success",
+      "rows": 9,
+      "firstEpiweek": 202638,
+      "lastEpiweek": 202646,
+      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+    }
+  ],
+  "failures": []
+}

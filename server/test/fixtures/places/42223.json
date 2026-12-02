@@ -1,0 +1,236 @@
+[
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Prevention",
+    "measure": "Current lack of health insurance among adults aged 18-64 years",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "15.0",
+    "low_confidence_limit": "12.2",
+    "high_confidence_limit": "18.5",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "PREVENT",
+    "measureid": "ACCESS2",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Health Insurance"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Outcomes",
+    "measure": "High blood pressure among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "18.9",
+    "low_confidence_limit": "16.1",
+    "high_confidence_limit": "22.1",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "HLTHOUT",
+    "measureid": "BPHIGH",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "High Blood Pressure"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Prevention",
+    "measure": "Visits to doctor for routine checkup within the past year among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "67.7",
+    "low_confidence_limit": "62.9",
+    "high_confidence_limit": "72.3",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "PREVENT",
+    "measureid": "CHECKUP",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Annual Checkup"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Risk Behaviors",
+    "measure": "Current cigarette smoking among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "13.8",
+    "low_confidence_limit": "11.2",
+    "high_confidence_limit": "16.5",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "RISKBEH",
+    "measureid": "CSMOKING",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Current Cigarette Smoking"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Outcomes",
+    "measure": "Depression among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "31.4",
+    "low_confidence_limit": "27.2",
+    "high_confidence_limit": "35.7",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "HLTHOUT",
+    "measureid": "DEPRESSION",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Depression"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Outcomes",
+    "measure": "Diagnosed diabetes among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "4.0",
+    "low_confidence_limit": "3.4",
+    "high_confidence_limit": "4.7",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "HLTHOUT",
+    "measureid": "DIABETES",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Diabetes"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Risk Behaviors",
+    "measure": "No leisure-time physical activity among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "20.2",
+    "low_confidence_limit": "16.2",
+    "high_confidence_limit": "24.6",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "RISKBEH",
+    "measureid": "LPA",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Physical Inactivity"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Status",
+    "measure": "Frequent mental distress among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "24.6",
+    "low_confidence_limit": "21.4",
+    "high_confidence_limit": "27.7",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "HLTHSTAT",
+    "measureid": "MHLTH",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Frequent Mental Distress"
+  },
+  {
+    "year": "2023",
+    "locationname": "42223",
+    "datasource": "BRFSS",
+    "category": "Health Outcomes",
+    "measure": "Obesity among adults",
+    "data_value_unit": "%",
+    "data_value_type": "Crude prevalence",
+    "data_value": "34.0",
+    "low_confidence_limit": "27.7",
+    "high_confidence_limit": "40.8",
+    "totalpop18plus": "14041",
+    "totalpopulation": "20135",
+    "geolocation": {
+      "type": "Point",
+      "coordinates": [
+        -87.4733113,
+        36.6393558
+      ]
+    },
+    "locationid": "42223",
+    "categoryid": "HLTHOUT",
+    "measureid": "OBESITY",
+    "datavaluetypeid": "CrdPrv",
+    "short_question_text": "Obesity"
+  }
+]

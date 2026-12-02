@@ -1,0 +1,29 @@
+{
+  "userAgent": "neighborhood-health-dev/0.1",
+  "requestTimeoutMs": 30000,
+  "places": {
+    "name": "CDC PLACES: ZCTA Data, 2025 release",
+    "baseUrl": "https://data.cdc.gov/resource/",
+    "datasetId": "qnzd-25i4",
+    "pageSize": 50000
+  },
+  "npi": {
+    "name": "NPPES NPI Registry API",
+    "baseUrl": "https://npiregistry.cms.hhs.gov/api/?version=2.1",
+    "pageLimit": 200,
+    "cacheTtlSeconds": 604800
+  },
+  "fluview": {
+    "name": "Delphi Epidata: FluView (ILINet)",
+    "baseUrl": "https://api.delphi.cmu.edu/epidata/fluview/",
+    "weeks": 8,
+    "cacheTtlSeconds": 86400
+  },
+  "crosswalk": {
+    "name": "Census 2020 ZCTA to County Relationship File",
+    "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt"
+  },
+  "flags": {
+    "thresholdPercentagePoints": 2
+  }
+}

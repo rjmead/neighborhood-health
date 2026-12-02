@@ -1,0 +1,27 @@
+{
+  "name": "neighborhood-health",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Neighborhood Health Snapshot: a one-page health profile for a US ZIP code.",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c blue,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "test": "npm test -w server",
+    "build": "npm run build -w server && npm run build -w web",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web && tsc -p tsconfig.scripts.json",
+    "capture-fixtures": "tsx scripts/capture-fixtures.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.0.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

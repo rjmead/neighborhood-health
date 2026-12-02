@@ -1,0 +1,15 @@
+{
+  "$comment": "Starting measure set from .claude/01-scope-overview.md section 12. All are crude prevalence among adults (%). higherMeans only drives wording; the UI uses neutral arrows.",
+  "measures": [
+    { "measureid": "DIABETES",   "label": "Diabetes",                          "group": "Chronic disease", "higherMeans": "worse" },
+    { "measureid": "OBESITY",    "label": "Obesity",                           "group": "Chronic disease", "higherMeans": "worse" },
+    { "measureid": "BPHIGH",     "label": "High blood pressure",               "group": "Chronic disease", "higherMeans": "worse" },
+    { "measureid": "DEPRESSION", "label": "Depression",                        "group": "Mental health",   "higherMeans": "worse" },
+    { "measureid": "MHLTH",      "label": "Frequent mental distress",          "group": "Mental health",   "higherMeans": "worse" },
+    { "measureid": "CSMOKING",   "label": "Current smoking",                   "group": "Risk behavior",   "higherMeans": "worse" },
+    { "measureid": "LPA",        "label": "Physical inactivity",               "group": "Risk behavior",   "higherMeans": "worse" },
+    { "measureid": "ACCESS2",    "label": "No health insurance (ages 18–64)",  "group": "Access",          "higherMeans": "worse" },
+    { "measureid": "CHECKUP",    "label": "Annual checkup",                    "group": "Access",          "higherMeans": "better" },
+    { "measureid": "FOODINSECU", "label": "Food insecurity",                   "group": "Social needs",    "higherMeans": "worse" }
+  ]
+}

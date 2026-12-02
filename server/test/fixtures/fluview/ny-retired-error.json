@@ -1,0 +1,9 @@
+{
+  "_fixture": {
+    "url": "https://api.delphi.cmu.edu/epidata/fluview/?regions=ny&epiweeks=202639-202648",
+    "fetchedAt": "2026-12-02T00:25:02.166Z"
+  },
+  "epidata": [],
+  "message": "this API no longer provides data with time values after 2026-09-22; it has been retired in favor of cast-api / epidata-etl. see https://cmu-delphi.github.io/delphi-epidata/api/v5.html (epiweeks is entirely after the cutoff)",
+  "result": -3
+}
