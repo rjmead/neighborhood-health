@@ -16,7 +16,8 @@
     "ingest": "npm run ingest -w server",
     "capture-fixtures": "tsx scripts/capture-fixtures.ts",
     "try:npi": "npm run try:npi -w server --",
-    "try:resp": "npm run try:resp -w server --"
+    "try:resp": "npm run try:resp -w server --",
+    "eval": "npm run eval -w server --"
   },
   "engines": {
     "node": ">=22"

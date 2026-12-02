@@ -1,0 +1,436 @@
+{
+  "zip": "57104",
+  "capturedAt": "2026-12-02T01:44:23.969Z",
+  "status": "ok",
+  "facts": {
+    "schemaVersion": 1,
+    "zip": "57104",
+    "zcta": "57104",
+    "place": {
+      "state": "SD",
+      "stateFips": "46",
+      "county": "Minnehaha County",
+      "countyFips": "46099",
+      "multiState": false,
+      "landShareInState": 1,
+      "note": null
+    },
+    "population": {
+      "total": 26998,
+      "adults": 21902
+    },
+    "dataYears": {
+      "zipYears": [
+        2023
+      ],
+      "zipReleases": [
+        "2025"
+      ],
+      "mixedReleases": false,
+      "note": null
+    },
+    "measuresStatus": "ok",
+    "measuresNote": "CDC PLACES has no value for: Food insecurity.",
+    "measures": [
+      {
+        "id": "DIABETES",
+        "label": "Diabetes",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 11.9,
+          "ciLow": 10.5,
+          "ciHigh": 13.4,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 11.7,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 12,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 0.2,
+        "flag": "similar"
+      },
+      {
+        "id": "OBESITY",
+        "label": "Obesity",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 39.7,
+          "ciLow": 35.2,
+          "ciHigh": 44.4,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 36.1,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 33.4,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 3.6,
+        "flag": "similar"
+      },
+      {
+        "id": "BPHIGH",
+        "label": "High blood pressure",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 33.5,
+          "ciLow": 30.5,
+          "ciHigh": 36.5,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 33.2,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 34.1,
+          "years": "2021–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 0.3,
+        "flag": "similar"
+      },
+      {
+        "id": "DEPRESSION",
+        "label": "Depression",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 22.2,
+          "ciLow": 19.5,
+          "ciHigh": 25,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 21.5,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 22,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 0.7,
+        "flag": "similar"
+      },
+      {
+        "id": "MHLTH",
+        "label": "Frequent mental distress",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 16.9,
+          "ciLow": 15.2,
+          "ciHigh": 18.9,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 15.6,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 16.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 1.3,
+        "flag": "similar"
+      },
+      {
+        "id": "CSMOKING",
+        "label": "Current smoking",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 17.2,
+          "ciLow": 15.2,
+          "ciHigh": 19.4,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 15.6,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 13.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 1.6,
+        "flag": "similar"
+      },
+      {
+        "id": "LPA",
+        "label": "Physical inactivity",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 26.9,
+          "ciLow": 23.7,
+          "ciHigh": 30.3,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 24.4,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 25.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 2.5,
+        "flag": "similar"
+      },
+      {
+        "id": "ACCESS2",
+        "label": "No health insurance (ages 18–64)",
+        "group": "Access",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 11.2,
+          "ciLow": 9.6,
+          "ciHigh": 12.9,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 8.9,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 11,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 2.3,
+        "flag": "higher"
+      },
+      {
+        "id": "CHECKUP",
+        "label": "Annual checkup",
+        "group": "Access",
+        "higherMeans": "better",
+        "unit": "%",
+        "zip": {
+          "value": 75.6,
+          "ciLow": 72.3,
+          "ciHigh": 78.4,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 76.5,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 76.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -0.9,
+        "flag": "similar"
+      },
+      {
+        "id": "FOODINSECU",
+        "label": "Food insecurity",
+        "group": "Social needs",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "State average hidden: only 15 of the state's 362 ZCTAs have this measure.",
+        "us": {
+          "value": 17.2,
+          "years": "2022–2023",
+          "zctaCount": 29475
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      }
+    ],
+    "ageCaveat": {
+      "on": false,
+      "lowerMeasures": [],
+      "checkedMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "rule": "On when at least 3 of BPHIGH, DIABETES, CHECKUP are lower than the comparison average. These rates rise with age, so a young population (e.g. a college town or military post) looks healthier for age reasons alone; PLACES ZCTA values are not age-adjusted."
+    },
+    "flagRule": {
+      "thresholdPercentagePoints": 2,
+      "description": "\"higher\"/\"lower\" only when the ZIP's confidence interval excludes the compared average and the gap is at least 2 percentage points; otherwise \"similar\". The state average is used unless it is hidden (built from too few ZCTAs), in which case the US average is used."
+    },
+    "providers": {
+      "status": "ok",
+      "fetchedAt": "2026-12-02T01:32:18.482Z",
+      "groups": [
+        {
+          "id": "hospital",
+          "label": "Hospitals",
+          "total": 1,
+          "individuals": 0,
+          "organizations": 1,
+          "capped": false
+        },
+        {
+          "id": "mental_health",
+          "label": "Mental health",
+          "total": 102,
+          "individuals": 76,
+          "organizations": 26,
+          "capped": false
+        },
+        {
+          "id": "primary_care",
+          "label": "Primary care",
+          "total": 150,
+          "individuals": 141,
+          "organizations": 9,
+          "capped": false
+        },
+        {
+          "id": "dental",
+          "label": "Dental",
+          "total": 7,
+          "individuals": 7,
+          "organizations": 0,
+          "capped": false
+        },
+        {
+          "id": "pharmacy",
+          "label": "Pharmacies & pharmacists",
+          "total": 79,
+          "individuals": 66,
+          "organizations": 13,
+          "capped": false
+        }
+      ],
+      "totalInGroups": 339,
+      "note": "Registered providers with a practice address in this ZIP (NPI Registry). These are registrations, not capacity: some providers register an address they rarely practice at, and one person or organization can appear in several places. \"capped\" means the count is a lower bound (\"N+\")."
+    },
+    "respiratory": {
+      "status": "ok",
+      "weekEnd": "2026-11-21",
+      "fetchedAt": "2026-12-02T01:32:18.319Z",
+      "county": "Minnehaha County",
+      "hsa": null,
+      "illnesses": {
+        "flu": {
+          "level": "Low",
+          "trend": "No Change",
+          "scope": "state"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "No Change",
+          "scope": "state"
+        }
+      },
+      "us": {
+        "flu": {
+          "level": "Moderate",
+          "trend": "Increasing"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "Increasing"
+        }
+      },
+      "note": "County data unavailable for Minnehaha County; showing SD statewide activity. CDC's levels and trends are labels based on emergency department visits, not case counts."
+    },
+    "caveats": [
+      "PLACES values are modeled estimates (crude prevalence among adults, not age-adjusted) with confidence intervals, not counts.",
+      "State and US averages are adult-population-weighted means of ZIP-level estimates, not CDC's official state or national rates.",
+      "PLACES data lags: the 2025 release mostly reflects 2023 survey data."
+    ],
+    "sources": [
+      {
+        "name": "CDC PLACES: ZCTA Data, 2025 release",
+        "url": "https://data.cdc.gov/d/qnzd-25i4",
+        "period": "2023 survey data (2025 release)"
+      },
+      {
+        "name": "Census 2020 ZCTA to County Relationship File",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+        "period": "2020 Census geography"
+      },
+      {
+        "name": "NPPES NPI Registry API",
+        "url": "https://npiregistry.cms.hhs.gov/",
+        "period": "fetched 2026-12-02"
+      },
+      {
+        "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
+        "url": "https://data.cdc.gov/d/rdmq-nq56",
+        "period": "week ending 2026-11-21"
+      }
+    ],
+    "generatedAt": "2026-12-02T01:44:23.969Z"
+  }
+}

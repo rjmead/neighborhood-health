@@ -12,11 +12,15 @@
     "test": "vitest run",
     "ingest": "tsx src/ingest/run.ts",
     "try:npi": "tsx src/cli/try-source.ts npi",
-    "try:resp": "tsx src/cli/try-source.ts resp"
+    "try:resp": "tsx src/cli/try-source.ts resp",
+    "eval": "tsx src/eval/run.ts",
+    "eval:capture": "tsx src/eval/capture.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
     "better-sqlite3": "^13.2.0",
-    "fastify": "^5.12.8"
+    "fastify": "^5.12.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^9.6.0",

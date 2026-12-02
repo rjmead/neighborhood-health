@@ -336,7 +336,8 @@ export async function buildSnapshot(rawZip: string, deps: SnapshotDeps): Promise
     generatedAt: now().toISOString(),
   };
   base.sources = sourceRefs(deps.sources, measures, providers, respiratory);
-  // Phase 5: replace templateSummary with the AI summarizer (which falls back to the template).
+  // The snapshot always carries the fast template summary. The AI summary (Phase 5) is served
+  // separately by GET /api/snapshot/:zip/summary (src/summary/ai.ts), which falls back to it.
   const { generatedAt, ...rest } = base;
   const facts: SnapshotFacts = { ...rest, summary: templateSummary(base), generatedAt };
   return { status: 'ok', facts };

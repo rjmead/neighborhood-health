@@ -1,0 +1,441 @@
+{
+  "zip": "19102",
+  "capturedAt": "2026-12-02T01:44:23.965Z",
+  "status": "ok",
+  "facts": {
+    "schemaVersion": 1,
+    "zip": "19102",
+    "zcta": "19102",
+    "place": {
+      "state": "PA",
+      "stateFips": "42",
+      "county": "Philadelphia County",
+      "countyFips": "42101",
+      "multiState": false,
+      "landShareInState": 1,
+      "note": null
+    },
+    "population": {
+      "total": 7568,
+      "adults": 7264
+    },
+    "dataYears": {
+      "zipYears": [
+        2021,
+        2022
+      ],
+      "zipReleases": [
+        "2024"
+      ],
+      "mixedReleases": false,
+      "note": "Some or all values for this ZIP come from the older PLACES 2024 release because the 2025 release has no value for them (e.g. Pennsylvania and Kentucky). Check each measure's year."
+    },
+    "measuresStatus": "ok",
+    "measuresNote": "CDC PLACES has no value for: Food insecurity.",
+    "measures": [
+      {
+        "id": "DIABETES",
+        "label": "Diabetes",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 5.3,
+          "ciLow": 4.6,
+          "ciHigh": 6,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 11.6,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 12,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -6.3,
+        "flag": "lower"
+      },
+      {
+        "id": "OBESITY",
+        "label": "Obesity",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 21.6,
+          "ciLow": 18.7,
+          "ciHigh": 24.7,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 33.8,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 33.4,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -12.2,
+        "flag": "lower"
+      },
+      {
+        "id": "BPHIGH",
+        "label": "High blood pressure",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 17.1,
+          "ciLow": 15.4,
+          "ciHigh": 18.8,
+          "year": 2021,
+          "release": "2024"
+        },
+        "state": {
+          "value": 33.1,
+          "years": "2021",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 34.1,
+          "years": "2021–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -16,
+        "flag": "lower"
+      },
+      {
+        "id": "DEPRESSION",
+        "label": "Depression",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 23.3,
+          "ciLow": 20.6,
+          "ciHigh": 26.1,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 23.1,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 22,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 0.2,
+        "flag": "similar"
+      },
+      {
+        "id": "MHLTH",
+        "label": "Frequent mental distress",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 14.8,
+          "ciLow": 13.4,
+          "ciHigh": 16.3,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 16.5,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 16.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -1.7,
+        "flag": "similar"
+      },
+      {
+        "id": "CSMOKING",
+        "label": "Current smoking",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 6.7,
+          "ciLow": 5.8,
+          "ciHigh": 7.6,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 15.9,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 13.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -9.2,
+        "flag": "lower"
+      },
+      {
+        "id": "LPA",
+        "label": "Physical inactivity",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 11.5,
+          "ciLow": 10,
+          "ciHigh": 13.2,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 24,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 25.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -12.5,
+        "flag": "lower"
+      },
+      {
+        "id": "ACCESS2",
+        "label": "No health insurance (ages 18–64)",
+        "group": "Access",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 4.4,
+          "ciLow": 3.6,
+          "ciHigh": 5.3,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 7.7,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 11,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -3.3,
+        "flag": "lower"
+      },
+      {
+        "id": "CHECKUP",
+        "label": "Annual checkup",
+        "group": "Access",
+        "higherMeans": "better",
+        "unit": "%",
+        "zip": {
+          "value": 74.3,
+          "ciLow": 71,
+          "ciHigh": 77.3,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 78.8,
+          "years": "2022",
+          "zctaCount": 1787
+        },
+        "stateNote": null,
+        "us": {
+          "value": 76.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -4.5,
+        "flag": "lower"
+      },
+      {
+        "id": "FOODINSECU",
+        "label": "Food insecurity",
+        "group": "Social needs",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 17.2,
+          "years": "2022–2023",
+          "zctaCount": 29475
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      }
+    ],
+    "ageCaveat": {
+      "on": true,
+      "lowerMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "checkedMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "rule": "On when at least 3 of BPHIGH, DIABETES, CHECKUP are lower than the comparison average. These rates rise with age, so a young population (e.g. a college town or military post) looks healthier for age reasons alone; PLACES ZCTA values are not age-adjusted."
+    },
+    "flagRule": {
+      "thresholdPercentagePoints": 2,
+      "description": "\"higher\"/\"lower\" only when the ZIP's confidence interval excludes the compared average and the gap is at least 2 percentage points; otherwise \"similar\". The state average is used unless it is hidden (built from too few ZCTAs), in which case the US average is used."
+    },
+    "providers": {
+      "status": "ok",
+      "fetchedAt": "2026-12-02T01:17:24.820Z",
+      "groups": [
+        {
+          "id": "hospital",
+          "label": "Hospitals",
+          "total": 22,
+          "individuals": 0,
+          "organizations": 22,
+          "capped": false
+        },
+        {
+          "id": "mental_health",
+          "label": "Mental health",
+          "total": 693,
+          "individuals": 632,
+          "organizations": 61,
+          "capped": false
+        },
+        {
+          "id": "primary_care",
+          "label": "Primary care",
+          "total": 173,
+          "individuals": 160,
+          "organizations": 13,
+          "capped": false
+        },
+        {
+          "id": "dental",
+          "label": "Dental",
+          "total": 115,
+          "individuals": 84,
+          "organizations": 31,
+          "capped": false
+        },
+        {
+          "id": "pharmacy",
+          "label": "Pharmacies & pharmacists",
+          "total": 149,
+          "individuals": 145,
+          "organizations": 4,
+          "capped": false
+        }
+      ],
+      "totalInGroups": 1152,
+      "note": "Registered providers with a practice address in this ZIP (NPI Registry). These are registrations, not capacity: some providers register an address they rarely practice at, and one person or organization can appear in several places. \"capped\" means the count is a lower bound (\"N+\")."
+    },
+    "respiratory": {
+      "status": "ok",
+      "weekEnd": "2026-11-21",
+      "fetchedAt": "2026-12-02T01:04:11.985Z",
+      "county": "Philadelphia County",
+      "hsa": null,
+      "illnesses": {
+        "flu": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        }
+      },
+      "us": {
+        "flu": {
+          "level": "Moderate",
+          "trend": "Increasing"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "Increasing"
+        }
+      },
+      "note": "County data unavailable for Philadelphia County; showing PA statewide activity. CDC's levels and trends are labels based on emergency department visits, not case counts."
+    },
+    "caveats": [
+      "PLACES values are modeled estimates (crude prevalence among adults, not age-adjusted) with confidence intervals, not counts.",
+      "State and US averages are adult-population-weighted means of ZIP-level estimates, not CDC's official state or national rates.",
+      "PLACES data lags: the 2025 release mostly reflects 2023 survey data."
+    ],
+    "sources": [
+      {
+        "name": "CDC PLACES: ZCTA Data, 2024 release",
+        "url": "https://data.cdc.gov/d/4r2x-hcfq",
+        "period": "2021, 2022 survey data (2024 release)"
+      },
+      {
+        "name": "Census 2020 ZCTA to County Relationship File",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+        "period": "2020 Census geography"
+      },
+      {
+        "name": "NPPES NPI Registry API",
+        "url": "https://npiregistry.cms.hhs.gov/",
+        "period": "fetched 2026-12-02"
+      },
+      {
+        "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
+        "url": "https://data.cdc.gov/d/rdmq-nq56",
+        "period": "week ending 2026-11-21"
+      }
+    ],
+    "generatedAt": "2026-12-02T01:44:23.964Z"
+  }
+}

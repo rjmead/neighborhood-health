@@ -1,0 +1,307 @@
+{
+  "zip": "00601",
+  "capturedAt": "2026-12-02T01:44:23.967Z",
+  "status": "ok",
+  "facts": {
+    "schemaVersion": 1,
+    "zip": "00601",
+    "zcta": "00601",
+    "place": {
+      "state": "PR",
+      "stateFips": "72",
+      "county": "Adjuntas Municipio",
+      "countyFips": "72001",
+      "multiState": false,
+      "landShareInState": 1,
+      "note": null
+    },
+    "population": {
+      "total": null,
+      "adults": null
+    },
+    "dataYears": {
+      "zipYears": [],
+      "zipReleases": [],
+      "mixedReleases": false,
+      "note": null
+    },
+    "measuresStatus": "unavailable",
+    "measuresNote": "CDC PLACES has no health estimates for this ZCTA (this happens for Puerto Rico, the island areas and a few small ZCTAs). State and US averages are shown where available.",
+    "measures": [
+      {
+        "id": "DIABETES",
+        "label": "Diabetes",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 12,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "OBESITY",
+        "label": "Obesity",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 33.4,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "BPHIGH",
+        "label": "High blood pressure",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 34.1,
+          "years": "2021–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "DEPRESSION",
+        "label": "Depression",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 22,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "MHLTH",
+        "label": "Frequent mental distress",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 16.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "CSMOKING",
+        "label": "Current smoking",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 13.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "LPA",
+        "label": "Physical inactivity",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 25.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "ACCESS2",
+        "label": "No health insurance (ages 18–64)",
+        "group": "Access",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 11,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "CHECKUP",
+        "label": "Annual checkup",
+        "group": "Access",
+        "higherMeans": "better",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 76.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      },
+      {
+        "id": "FOODINSECU",
+        "label": "Food insecurity",
+        "group": "Social needs",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "No state average: CDC PLACES has no values for this measure in this state.",
+        "us": {
+          "value": 17.2,
+          "years": "2022–2023",
+          "zctaCount": 29475
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      }
+    ],
+    "ageCaveat": {
+      "on": false,
+      "lowerMeasures": [],
+      "checkedMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "rule": "On when at least 3 of BPHIGH, DIABETES, CHECKUP are lower than the comparison average. These rates rise with age, so a young population (e.g. a college town or military post) looks healthier for age reasons alone; PLACES ZCTA values are not age-adjusted."
+    },
+    "flagRule": {
+      "thresholdPercentagePoints": 2,
+      "description": "\"higher\"/\"lower\" only when the ZIP's confidence interval excludes the compared average and the gap is at least 2 percentage points; otherwise \"similar\". The state average is used unless it is hidden (built from too few ZCTAs), in which case the US average is used."
+    },
+    "providers": {
+      "status": "ok",
+      "fetchedAt": "2026-12-02T01:17:38.384Z",
+      "groups": [
+        {
+          "id": "hospital",
+          "label": "Hospitals",
+          "total": 0,
+          "individuals": 0,
+          "organizations": 0,
+          "capped": false
+        },
+        {
+          "id": "mental_health",
+          "label": "Mental health",
+          "total": 15,
+          "individuals": 13,
+          "organizations": 2,
+          "capped": false
+        },
+        {
+          "id": "primary_care",
+          "label": "Primary care",
+          "total": 25,
+          "individuals": 18,
+          "organizations": 7,
+          "capped": false
+        },
+        {
+          "id": "dental",
+          "label": "Dental",
+          "total": 5,
+          "individuals": 4,
+          "organizations": 1,
+          "capped": false
+        },
+        {
+          "id": "pharmacy",
+          "label": "Pharmacies & pharmacists",
+          "total": 14,
+          "individuals": 8,
+          "organizations": 6,
+          "capped": false
+        }
+      ],
+      "totalInGroups": 59,
+      "note": "Registered providers with a practice address in this ZIP (NPI Registry). These are registrations, not capacity: some providers register an address they rarely practice at, and one person or organization can appear in several places. \"capped\" means the count is a lower bound (\"N+\")."
+    },
+    "respiratory": {
+      "status": "unavailable",
+      "error": "CDC has no respiratory activity data for Adjuntas Municipio or PR."
+    },
+    "caveats": [
+      "PLACES values are modeled estimates (crude prevalence among adults, not age-adjusted) with confidence intervals, not counts.",
+      "State and US averages are adult-population-weighted means of ZIP-level estimates, not CDC's official state or national rates.",
+      "PLACES data lags: the 2025 release mostly reflects 2023 survey data."
+    ],
+    "sources": [
+      {
+        "name": "CDC PLACES: ZCTA Data, 2025 release",
+        "url": "https://data.cdc.gov/d/qnzd-25i4",
+        "period": "2025 release"
+      },
+      {
+        "name": "Census 2020 ZCTA to County Relationship File",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+        "period": "2020 Census geography"
+      },
+      {
+        "name": "NPPES NPI Registry API",
+        "url": "https://npiregistry.cms.hhs.gov/",
+        "period": "fetched 2026-12-02"
+      },
+      {
+        "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
+        "url": "https://data.cdc.gov/d/rdmq-nq56",
+        "period": "unavailable"
+      }
+    ],
+    "generatedAt": "2026-12-02T01:44:23.967Z"
+  }
+}

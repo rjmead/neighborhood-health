@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { fetchSnapshot, type SnapshotLoad } from '../api';
+import { fetchSnapshot, fetchSummary, type SnapshotLoad } from '../api';
+import type { SnapshotSummary } from '../types';
 import { isValidZip } from '../format';
 import { Link } from './Link';
 import { SearchForm } from './SearchForm';
@@ -19,6 +20,9 @@ export function SnapshotPage({ zip }: { zip: string }) {
   const valid = isValidZip(zip);
   const [state, setState] = useState<PageState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
+  // The snapshot arrives with the template summary; the AI summary is fetched afterwards and
+  // swapped in. On any failure the template simply stays.
+  const [aiSummary, setAiSummary] = useState<{ zip: string; summary: SnapshotSummary | null } | null>(null);
 
   useEffect(() => {
     if (!valid) return;
@@ -31,6 +35,19 @@ export function SnapshotPage({ zip }: { zip: string }) {
       });
     return () => ctrl.abort();
   }, [zip, valid, attempt]);
+
+  const loadedZip = state.status === 'ok' ? state.facts.zip : null;
+  useEffect(() => {
+    if (!loadedZip) return;
+    const ctrl = new AbortController();
+    setAiSummary(null);
+    fetchSummary(loadedZip, ctrl.signal)
+      .then((summary) => setAiSummary({ zip: loadedZip, summary }))
+      .catch(() => {
+        /* aborted */
+      });
+    return () => ctrl.abort();
+  }, [loadedZip, attempt]);
 
   const shown: PageState = valid ? state : { status: 'invalid', message: `“${zip}” is not a 5-digit US ZIP code.` };
 
@@ -98,10 +115,12 @@ export function SnapshotPage({ zip }: { zip: string }) {
   }
 
   const f = shown.facts;
+  const ai = aiSummary?.zip === f.zip ? aiSummary.summary : null;
+  const summaryPending = aiSummary?.zip !== f.zip;
   return (
     <article className="snapshot">
       <SnapshotHeader facts={f} />
-      <SummarySection facts={f} />
+      <SummarySection summary={ai ?? f.summary} pending={summaryPending} />
       <AgeCaveatCallout facts={f} />
       <MeasuresSection facts={f} />
       <div className="two-col">

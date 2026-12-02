@@ -1,0 +1,457 @@
+{
+  "zip": "42223",
+  "capturedAt": "2026-12-02T01:44:23.962Z",
+  "status": "ok",
+  "facts": {
+    "schemaVersion": 1,
+    "zip": "42223",
+    "zcta": "42223",
+    "place": {
+      "state": "TN",
+      "stateFips": "47",
+      "county": "Montgomery County",
+      "countyFips": "47125",
+      "multiState": true,
+      "landShareInState": 0.55,
+      "note": "This ZCTA crosses a state line; it is assigned to TN, which has 55% of its land. State averages and the county are for TN."
+    },
+    "population": {
+      "total": 20135,
+      "adults": 14041
+    },
+    "dataYears": {
+      "zipYears": [
+        2022,
+        2023
+      ],
+      "zipReleases": [
+        "2025",
+        "2024"
+      ],
+      "mixedReleases": true,
+      "note": "Some or all values for this ZIP come from the older PLACES 2024 release because the 2025 release has no value for them (e.g. Pennsylvania and Kentucky). Check each measure's year."
+    },
+    "measuresStatus": "ok",
+    "measuresNote": null,
+    "measures": [
+      {
+        "id": "DIABETES",
+        "label": "Diabetes",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 4,
+          "ciLow": 3.4,
+          "ciHigh": 4.7,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 13.7,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 12,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -9.7,
+        "flag": "lower"
+      },
+      {
+        "id": "OBESITY",
+        "label": "Obesity",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 34,
+          "ciLow": 27.7,
+          "ciHigh": 40.8,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 37.6,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 33.4,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -3.6,
+        "flag": "similar"
+      },
+      {
+        "id": "BPHIGH",
+        "label": "High blood pressure",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 18.9,
+          "ciLow": 16.1,
+          "ciHigh": 22.1,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 39.4,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 34.1,
+          "years": "2021–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -20.5,
+        "flag": "lower"
+      },
+      {
+        "id": "DEPRESSION",
+        "label": "Depression",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 31.4,
+          "ciLow": 27.2,
+          "ciHigh": 35.7,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 28.6,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 22,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 2.8,
+        "flag": "similar"
+      },
+      {
+        "id": "MHLTH",
+        "label": "Frequent mental distress",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 24.6,
+          "ciLow": 21.4,
+          "ciHigh": 27.7,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 19.6,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 16.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 5,
+        "flag": "higher"
+      },
+      {
+        "id": "CSMOKING",
+        "label": "Current smoking",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 13.8,
+          "ciLow": 11.2,
+          "ciHigh": 16.5,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 17.6,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 13.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -3.8,
+        "flag": "lower"
+      },
+      {
+        "id": "LPA",
+        "label": "Physical inactivity",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 20.2,
+          "ciLow": 16.2,
+          "ciHigh": 24.6,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 26.8,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 25.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -6.6,
+        "flag": "lower"
+      },
+      {
+        "id": "ACCESS2",
+        "label": "No health insurance (ages 18–64)",
+        "group": "Access",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 15,
+          "ciLow": 12.2,
+          "ciHigh": 18.5,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 11.8,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 11,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 3.2,
+        "flag": "higher"
+      },
+      {
+        "id": "CHECKUP",
+        "label": "Annual checkup",
+        "group": "Access",
+        "higherMeans": "better",
+        "unit": "%",
+        "zip": {
+          "value": 67.7,
+          "ciLow": 62.9,
+          "ciHigh": 72.3,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 78.1,
+          "years": "2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 76.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -10.4,
+        "flag": "lower"
+      },
+      {
+        "id": "FOODINSECU",
+        "label": "Food insecurity",
+        "group": "Social needs",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 19.9,
+          "ciLow": 18.2,
+          "ciHigh": 21.5,
+          "year": 2022,
+          "release": "2024"
+        },
+        "state": {
+          "value": 17.2,
+          "years": "2022–2023",
+          "zctaCount": 617
+        },
+        "stateNote": null,
+        "us": {
+          "value": 17.2,
+          "years": "2022–2023",
+          "zctaCount": 29475
+        },
+        "comparedTo": "state",
+        "difference": 2.7,
+        "flag": "higher"
+      }
+    ],
+    "ageCaveat": {
+      "on": true,
+      "lowerMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "checkedMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "rule": "On when at least 3 of BPHIGH, DIABETES, CHECKUP are lower than the comparison average. These rates rise with age, so a young population (e.g. a college town or military post) looks healthier for age reasons alone; PLACES ZCTA values are not age-adjusted."
+    },
+    "flagRule": {
+      "thresholdPercentagePoints": 2,
+      "description": "\"higher\"/\"lower\" only when the ZIP's confidence interval excludes the compared average and the gap is at least 2 percentage points; otherwise \"similar\". The state average is used unless it is hidden (built from too few ZCTAs), in which case the US average is used."
+    },
+    "providers": {
+      "status": "ok",
+      "fetchedAt": "2026-12-02T01:17:24.036Z",
+      "groups": [
+        {
+          "id": "hospital",
+          "label": "Hospitals",
+          "total": 0,
+          "individuals": 0,
+          "organizations": 0,
+          "capped": false
+        },
+        {
+          "id": "mental_health",
+          "label": "Mental health",
+          "total": 219,
+          "individuals": 218,
+          "organizations": 1,
+          "capped": false
+        },
+        {
+          "id": "primary_care",
+          "label": "Primary care",
+          "total": 310,
+          "individuals": 310,
+          "organizations": 0,
+          "capped": false
+        },
+        {
+          "id": "dental",
+          "label": "Dental",
+          "total": 103,
+          "individuals": 102,
+          "organizations": 1,
+          "capped": false
+        },
+        {
+          "id": "pharmacy",
+          "label": "Pharmacies & pharmacists",
+          "total": 52,
+          "individuals": 52,
+          "organizations": 0,
+          "capped": false
+        }
+      ],
+      "totalInGroups": 684,
+      "note": "Registered providers with a practice address in this ZIP (NPI Registry). These are registrations, not capacity: some providers register an address they rarely practice at, and one person or organization can appear in several places. \"capped\" means the count is a lower bound (\"N+\")."
+    },
+    "respiratory": {
+      "status": "ok",
+      "weekEnd": "2026-11-21",
+      "fetchedAt": "2026-12-02T01:04:10.513Z",
+      "county": "Montgomery County",
+      "hsa": "Montgomery (Clarksville), TN - Stewart, TN",
+      "illnesses": {
+        "flu": {
+          "level": "High",
+          "trend": "Increasing",
+          "scope": "county"
+        },
+        "covid": {
+          "level": "Moderate",
+          "trend": "Increasing",
+          "scope": "county"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "No Change",
+          "scope": "county"
+        }
+      },
+      "us": {
+        "flu": {
+          "level": "Moderate",
+          "trend": "Increasing"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "Increasing"
+        }
+      },
+      "note": "County-level data for Montgomery County (CDC Health Service Area: Montgomery (Clarksville), TN - Stewart, TN). CDC's levels and trends are labels based on emergency department visits, not case counts."
+    },
+    "caveats": [
+      "PLACES values are modeled estimates (crude prevalence among adults, not age-adjusted) with confidence intervals, not counts.",
+      "State and US averages are adult-population-weighted means of ZIP-level estimates, not CDC's official state or national rates.",
+      "PLACES data lags: the 2025 release mostly reflects 2023 survey data."
+    ],
+    "sources": [
+      {
+        "name": "CDC PLACES: ZCTA Data, 2025 release",
+        "url": "https://data.cdc.gov/d/qnzd-25i4",
+        "period": "2023 survey data (2025 release)"
+      },
+      {
+        "name": "CDC PLACES: ZCTA Data, 2024 release",
+        "url": "https://data.cdc.gov/d/4r2x-hcfq",
+        "period": "2022 survey data (2024 release)"
+      },
+      {
+        "name": "Census 2020 ZCTA to County Relationship File",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+        "period": "2020 Census geography"
+      },
+      {
+        "name": "NPPES NPI Registry API",
+        "url": "https://npiregistry.cms.hhs.gov/",
+        "period": "fetched 2026-12-02"
+      },
+      {
+        "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
+        "url": "https://data.cdc.gov/d/rdmq-nq56",
+        "period": "week ending 2026-11-21"
+      }
+    ],
+    "generatedAt": "2026-12-02T01:44:23.962Z"
+  }
+}

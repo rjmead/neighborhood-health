@@ -1,0 +1,6 @@
+{
+  "zip": "48106",
+  "capturedAt": "2026-12-02T01:44:23.963Z",
+  "status": "no_zcta",
+  "message": "This ZIP code has no Census ZIP Code Tabulation Area (ZCTA), so there is no neighborhood health data for it. This is normal for PO-box-only and single-building ZIPs (e.g. 48106 in Ann Arbor), and it also happens when the ZIP does not exist. Try the ZIP code of the street address instead."
+}

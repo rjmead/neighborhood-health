@@ -9,9 +9,10 @@ import {
   formatDiff,
   formatPct,
   joinList,
+  summaryLabel,
   trendIndicator,
 } from '../format';
-import type { Illness, MeasureFacts, SnapshotFacts } from '../types';
+import type { Illness, MeasureFacts, SnapshotFacts, SnapshotSummary } from '../types';
 
 const ILLNESSES: { id: Illness; label: string }[] = [
   { id: 'flu', label: 'Flu' },
@@ -60,14 +61,20 @@ export function SnapshotHeader({ facts }: { facts: SnapshotFacts }) {
   );
 }
 
-export function SummarySection({ facts }: { facts: SnapshotFacts }) {
-  const s = facts.summary;
+export function SummarySection({ summary: s, pending = false }: { summary: SnapshotSummary; pending?: boolean }) {
   return (
-    <section className="card" aria-labelledby="summary-h">
+    <section className="card" aria-labelledby="summary-h" aria-busy={pending}>
       <div className="card__head">
         <h2 id="summary-h">Summary</h2>
-        <span className="badge">{s.source === 'ai' ? 'AI-written from the data below' : 'Automatic summary from the data below'}</span>
+        <span className="badge" title={s.source === 'ai' ? 'Written by AI from the data below, then checked against it' : 'Built by rules from the data below'}>
+          {summaryLabel(s.source)}
+        </span>
       </div>
+      {pending && (
+        <p className="muted summary__pending" role="status">
+          Writing the AI summary…
+        </p>
+      )}
       {s.paragraphs.map((p, i) => (
         <p key={i} className="summary__p">
           {p}

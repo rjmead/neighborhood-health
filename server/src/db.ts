@@ -54,6 +54,23 @@ CREATE TABLE IF NOT EXISTS cache (
   ttl_seconds INTEGER NOT NULL
 );
 
+-- One row per AI summary attempt, plus one 'fallback' row when the template was used instead.
+CREATE TABLE IF NOT EXISTS llm_call (
+  id             INTEGER PRIMARY KEY AUTOINCREMENT,
+  at             TEXT NOT NULL,       -- ISO time the attempt started
+  zip            TEXT NOT NULL,
+  mode           TEXT NOT NULL CHECK (mode IN ('fake', 'live')),
+  model          TEXT NOT NULL,
+  prompt_version TEXT NOT NULL,
+  attempt        INTEGER NOT NULL,    -- 1 or 2; on a 'fallback' row, the number of attempts made
+  input_tokens   INTEGER,
+  output_tokens  INTEGER,
+  latency_ms     INTEGER,
+  outcome        TEXT NOT NULL CHECK (outcome IN ('pass', 'invalid', 'refusal', 'error', 'fallback')),
+  reasons        TEXT                 -- JSON array of failure reasons, NULL on 'pass'
+);
+CREATE INDEX IF NOT EXISTS llm_call_zip ON llm_call (zip, at);
+
 CREATE TABLE IF NOT EXISTS ingest_run (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   dataset_id  TEXT NOT NULL,

@@ -319,6 +319,42 @@ Exit criteria
 - **With your go-ahead only:** one live eval run. Target: 0 invented numbers, 0 advice
   phrases, at least 90% of summaries mention the top flagged measure. Cost is a few cents.
 
+**Phase 5 notes (2026-12-01)**
+- **Code:** `server/src/summary/` — `prompt.ts` (`PROMPT_VERSION = "summary-v1"`, `SYSTEM_PROMPT`, canonical
+  facts), `validate.ts` (validator on top of `rules.ts`), `llm.ts` (`LlmProvider`, `FakeProvider`, key guard),
+  `anthropic.ts` (`AnthropicProvider`), `provider.ts` (`createProvider(env)`), `ai.ts` (`Summarizer`: cache,
+  validate, retry, fallback, `llm_call` log). Eval: `server/src/eval/` + `server/test/fixtures/eval/`.
+- **Live call shape:** `client.messages.parse({ model: "claude-haiku-5-5", max_tokens: 2000, system, messages,
+  output_config: { format: zodOutputFormat({paragraphs: string[], highlights: string[]}), effort } })`; client
+  `timeout: 20_000`, `maxRetries: 1`. No temperature/thinking/prefill. `stop_reason` other than `end_turn`
+  (refusal, max_tokens) or `parsed_output === null` is a failed attempt. SDK errors are mapped by typed class.
+  Env: `LLM_MODE` (fake default), `LLM_MODEL`, `LLM_EFFORT` (default `low`), `LLM_MAX_TOKENS`. Live mode refuses
+  to start when `ANTHROPIC_API_KEY` is missing or starts with `sk-ant-fake`.
+- **Flow:** attempt 1 → validator (unknown numbers, banned phrases, ≤ 120 words in paragraphs, 1–3 non-empty
+  paragraphs, ≤ 3 highlights of ≤ 25 words) → on failure, attempt 2 with the previous answer + a user message
+  listing the failures (a refusal is retried with the same request) → template with `fallbackReason`.
+  A thrown error falls back at once (the SDK already retried) and is not cached.
+- **Cache key:** `ai-summary:<zip>:` + sha256 of `[PROMPT_VERSION, model, effort, canonicalFacts]`, where
+  canonical facts = the facts with keys sorted and `generatedAt`/`fetchedAt`/`rule`/`description`/`url`/
+  `summary`/`sources` removed (`sources[].period` has the daily NPI fetch date). The same canonical JSON is the
+  user message. TTL: 7 days for AI summaries, 1 day for fallbacks after invalid output/refusals.
+- **Endpoint/UI:** `GET /api/snapshot/:zip` unchanged (template). `GET /api/snapshot/:zip/summary` →
+  `{status:"ok", zip, summary, cached}` (400/404 as the snapshot). The page renders the template, shows
+  "Writing the AI summary…", then swaps in the result; badge "AI summary" / "Automatic summary"; on any failure
+  the template stays. `llm_call` rows: one per attempt + a `fallback` row (fake mode logs `mode='fake'`).
+- **Eval:** `npm run eval` (offline, fake) → 14/14 summaries pass every check, 48106 skipped as `no_zcta`.
+  ZIPs and reasons in `server/src/eval/zips.ts`: fixtures 10025 59317 48104 42223 48106, plus 19102 (PA older
+  release, statewide respiratory), 00601 (PR, no measures), 57104 (SD hidden average), 32162 (The Villages) and
+  85351 (Sun City) retirement, 78521 (Brownsville, 41.6% uninsured, High flu), 60623 (Chicago), 94110 (SF),
+  57770 (Pine Ridge, rural), 38646 (Marks MS, rural, Very High flu). Facts captured once with
+  `npm run eval:capture -w server` (real DB + public NPI/NSSP, 2026-12-02). CDC NSSP has no rows for AZ and CA,
+  so 85351/94110 have respiratory `unavailable`. Top-measure check: the flagged measure with the largest
+  |difference|; it counts as mentioned if the text contains its label or a term from `MEASURE_TERMS` in
+  `server/src/eval/checks.ts`. Hard checks must be 100%; topMeasure/ageCaveat/statewide ≥ 90%.
+- **Pending (needs the user's go-ahead): the live eval run**, `npm run eval -- --live` with a real key in `.env`.
+  Estimated cost (chars/4 estimate, 14 billed ZIPs, ~2,170 input tokens each): ≈ $0.007 typical, ≤ $0.035 worst case
+  (2 attempts each, every attempt at max_tokens 2000).
+
 ---
 
 ## Phase 6 — Hardening & MVP wrap-up (S)
@@ -359,5 +395,5 @@ Exit criteria = **MVP done**: every item in overview §9 checked off.
 - [x] P2 NPI + CDC respiratory trends with cache
 - [x] P3 Snapshot builder & API
 - [x] P4 Web UI + template summary
-- [ ] P5 AI summary + evals
+- [x] P5 AI summary + evals (fake mode; live eval run pending the user's go-ahead)
 - [ ] P6 Hardening — MVP done

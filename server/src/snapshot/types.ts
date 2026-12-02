@@ -37,6 +37,8 @@ export interface SnapshotSummary {
   paragraphs: string[];
   /** Up to 3 short stand-out bullets. */
   highlights: string[];
+  /** Set by the summary endpoint when the AI summary failed and this is the template instead. */
+  fallbackReason?: string;
 }
 
 /**

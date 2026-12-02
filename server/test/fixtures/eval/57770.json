@@ -1,0 +1,438 @@
+{
+  "zip": "57770",
+  "capturedAt": "2026-12-02T01:44:27.195Z",
+  "status": "ok",
+  "facts": {
+    "schemaVersion": 1,
+    "zip": "57770",
+    "zcta": "57770",
+    "place": {
+      "state": "SD",
+      "stateFips": "46",
+      "county": "Oglala Lakota County",
+      "countyFips": "46102",
+      "multiState": false,
+      "landShareInState": 1,
+      "note": null
+    },
+    "population": {
+      "total": 5410,
+      "adults": 3526
+    },
+    "dataYears": {
+      "zipYears": [
+        2023
+      ],
+      "zipReleases": [
+        "2025"
+      ],
+      "mixedReleases": false,
+      "note": null
+    },
+    "measuresStatus": "ok",
+    "measuresNote": "CDC PLACES has no value for: Food insecurity.",
+    "measures": [
+      {
+        "id": "DIABETES",
+        "label": "Diabetes",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 19.1,
+          "ciLow": 16.9,
+          "ciHigh": 21.4,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 11.7,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 12,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 7.4,
+        "flag": "higher"
+      },
+      {
+        "id": "OBESITY",
+        "label": "Obesity",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 44.2,
+          "ciLow": 38.1,
+          "ciHigh": 50.5,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 36.1,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 33.4,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 8.1,
+        "flag": "higher"
+      },
+      {
+        "id": "BPHIGH",
+        "label": "High blood pressure",
+        "group": "Chronic disease",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 36.4,
+          "ciLow": 32.8,
+          "ciHigh": 40.3,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 33.2,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 34.1,
+          "years": "2021–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 3.2,
+        "flag": "similar"
+      },
+      {
+        "id": "DEPRESSION",
+        "label": "Depression",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 22.9,
+          "ciLow": 19.7,
+          "ciHigh": 26.5,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 21.5,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 22,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 1.4,
+        "flag": "similar"
+      },
+      {
+        "id": "MHLTH",
+        "label": "Frequent mental distress",
+        "group": "Mental health",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 23.9,
+          "ciLow": 21.2,
+          "ciHigh": 26.9,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 15.6,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 16.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 8.3,
+        "flag": "higher"
+      },
+      {
+        "id": "CSMOKING",
+        "label": "Current smoking",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 34.4,
+          "ciLow": 30,
+          "ciHigh": 38.9,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 15.6,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 13.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 18.8,
+        "flag": "higher"
+      },
+      {
+        "id": "LPA",
+        "label": "Physical inactivity",
+        "group": "Risk behavior",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 35.2,
+          "ciLow": 30.1,
+          "ciHigh": 40.7,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 24.4,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 25.3,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 10.8,
+        "flag": "higher"
+      },
+      {
+        "id": "ACCESS2",
+        "label": "No health insurance (ages 18–64)",
+        "group": "Access",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": {
+          "value": 15.8,
+          "ciLow": 12.9,
+          "ciHigh": 19.1,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 8.9,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 11,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": 6.9,
+        "flag": "higher"
+      },
+      {
+        "id": "CHECKUP",
+        "label": "Annual checkup",
+        "group": "Access",
+        "higherMeans": "better",
+        "unit": "%",
+        "zip": {
+          "value": 71.5,
+          "ciLow": 67.6,
+          "ciHigh": 75.3,
+          "year": 2023,
+          "release": "2025"
+        },
+        "state": {
+          "value": 76.5,
+          "years": "2023",
+          "zctaCount": 362
+        },
+        "stateNote": null,
+        "us": {
+          "value": 76.8,
+          "years": "2022–2023",
+          "zctaCount": 32520
+        },
+        "comparedTo": "state",
+        "difference": -5,
+        "flag": "lower"
+      },
+      {
+        "id": "FOODINSECU",
+        "label": "Food insecurity",
+        "group": "Social needs",
+        "higherMeans": "worse",
+        "unit": "%",
+        "zip": null,
+        "state": null,
+        "stateNote": "State average hidden: only 15 of the state's 362 ZCTAs have this measure.",
+        "us": {
+          "value": 17.2,
+          "years": "2022–2023",
+          "zctaCount": 29475
+        },
+        "comparedTo": null,
+        "difference": null,
+        "flag": null
+      }
+    ],
+    "ageCaveat": {
+      "on": false,
+      "lowerMeasures": [
+        "CHECKUP"
+      ],
+      "checkedMeasures": [
+        "BPHIGH",
+        "DIABETES",
+        "CHECKUP"
+      ],
+      "rule": "On when at least 3 of BPHIGH, DIABETES, CHECKUP are lower than the comparison average. These rates rise with age, so a young population (e.g. a college town or military post) looks healthier for age reasons alone; PLACES ZCTA values are not age-adjusted."
+    },
+    "flagRule": {
+      "thresholdPercentagePoints": 2,
+      "description": "\"higher\"/\"lower\" only when the ZIP's confidence interval excludes the compared average and the gap is at least 2 percentage points; otherwise \"similar\". The state average is used unless it is hidden (built from too few ZCTAs), in which case the US average is used."
+    },
+    "providers": {
+      "status": "ok",
+      "fetchedAt": "2026-12-02T01:44:27.195Z",
+      "groups": [
+        {
+          "id": "hospital",
+          "label": "Hospitals",
+          "total": 3,
+          "individuals": 0,
+          "organizations": 3,
+          "capped": false
+        },
+        {
+          "id": "mental_health",
+          "label": "Mental health",
+          "total": 7,
+          "individuals": 7,
+          "organizations": 0,
+          "capped": false
+        },
+        {
+          "id": "primary_care",
+          "label": "Primary care",
+          "total": 8,
+          "individuals": 7,
+          "organizations": 1,
+          "capped": false
+        },
+        {
+          "id": "dental",
+          "label": "Dental",
+          "total": 3,
+          "individuals": 3,
+          "organizations": 0,
+          "capped": false
+        },
+        {
+          "id": "pharmacy",
+          "label": "Pharmacies & pharmacists",
+          "total": 36,
+          "individuals": 36,
+          "organizations": 0,
+          "capped": false
+        }
+      ],
+      "totalInGroups": 57,
+      "note": "Registered providers with a practice address in this ZIP (NPI Registry). These are registrations, not capacity: some providers register an address they rarely practice at, and one person or organization can appear in several places. \"capped\" means the count is a lower bound (\"N+\")."
+    },
+    "respiratory": {
+      "status": "ok",
+      "weekEnd": "2026-11-21",
+      "fetchedAt": "2026-12-02T01:44:27.001Z",
+      "county": "Oglala Lakota County",
+      "hsa": null,
+      "illnesses": {
+        "flu": {
+          "level": "Low",
+          "trend": "No Change",
+          "scope": "state"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "No Change",
+          "scope": "state"
+        }
+      },
+      "us": {
+        "flu": {
+          "level": "Moderate",
+          "trend": "Increasing"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "Increasing"
+        }
+      },
+      "note": "County data unavailable for Oglala Lakota County; showing SD statewide activity. CDC's levels and trends are labels based on emergency department visits, not case counts."
+    },
+    "caveats": [
+      "PLACES values are modeled estimates (crude prevalence among adults, not age-adjusted) with confidence intervals, not counts.",
+      "State and US averages are adult-population-weighted means of ZIP-level estimates, not CDC's official state or national rates.",
+      "PLACES data lags: the 2025 release mostly reflects 2023 survey data."
+    ],
+    "sources": [
+      {
+        "name": "CDC PLACES: ZCTA Data, 2025 release",
+        "url": "https://data.cdc.gov/d/qnzd-25i4",
+        "period": "2023 survey data (2025 release)"
+      },
+      {
+        "name": "Census 2020 ZCTA to County Relationship File",
+        "url": "https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt",
+        "period": "2020 Census geography"
+      },
+      {
+        "name": "NPPES NPI Registry API",
+        "url": "https://npiregistry.cms.hhs.gov/",
+        "period": "fetched 2026-12-02"
+      },
+      {
+        "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
+        "url": "https://data.cdc.gov/d/rdmq-nq56",
+        "period": "week ending 2026-11-21"
+      }
+    ],
+    "generatedAt": "2026-12-02T01:44:27.195Z"
+  }
+}

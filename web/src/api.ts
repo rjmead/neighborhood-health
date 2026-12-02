@@ -1,4 +1,4 @@
-import type { SnapshotFacts } from './types';
+import type { SnapshotFacts, SnapshotSummary } from './types';
 
 export type SnapshotLoad =
   | { status: 'ok'; facts: SnapshotFacts }
@@ -26,4 +26,38 @@ export async function fetchSnapshot(zip: string, signal?: AbortSignal): Promise<
   if (res.status === 404 && b?.status === 'no_zcta') return { status: 'no_zcta', zip: b.zip ?? zip, message: b.message ?? '' };
   if (res.ok && body && typeof body === 'object' && 'measures' in body) return { status: 'ok', facts: body as SnapshotFacts };
   return { status: 'error', message: `The server returned an error (HTTP ${res.status}). Please try again.` };
+}
+
+/**
+ * GET /api/snapshot/:zip/summary: the AI summary (or the server's template fallback). Returns null
+ * on any failure or unexpected body, so the page quietly keeps the template it already shows.
+ * Throws only when aborted.
+ */
+export async function fetchSummary(zip: string, signal?: AbortSignal): Promise<SnapshotSummary | null> {
+  let res: Response;
+  try {
+    res = await fetch(`/api/snapshot/${encodeURIComponent(zip)}/summary`, { signal });
+  } catch (err) {
+    if (signal?.aborted) throw err;
+    return null;
+  }
+  if (!res.ok) return null;
+  try {
+    const body = (await res.json()) as { summary?: unknown } | null;
+    return isSummary(body?.summary) ? body.summary : null;
+  } catch {
+    return null;
+  }
+}
+
+export function isSummary(v: unknown): v is SnapshotSummary {
+  if (!v || typeof v !== 'object') return false;
+  const s = v as Record<string, unknown>;
+  const strings = (a: unknown) => Array.isArray(a) && a.every((x) => typeof x === 'string');
+  return (
+    (s.source === 'ai' || s.source === 'template') &&
+    strings(s.paragraphs) &&
+    (s.paragraphs as string[]).length > 0 &&
+    strings(s.highlights)
+  );
 }
