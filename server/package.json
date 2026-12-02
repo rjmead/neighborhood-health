@@ -9,7 +9,8 @@
     "start": "node dist/index.js",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "ingest": "tsx src/ingest/run.ts"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

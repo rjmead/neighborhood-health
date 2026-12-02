@@ -86,6 +86,29 @@ Exit criteria
 - The US average for each measure is close to CDC's published national crude figure
   (within ~1 point; ours is an approximation, which is documented).
 
+**Phase 1 notes (2026-12-01)**
+- **PA and KY are filled from the 2024 release.** The 2025 release (`qnzd-25i4`) has none of the
+  10 measures for PA and KY ZCTAs, so the ingest also loads the 2024 release (`4r2x-hcfq`,
+  `places.fallback` in `config/sources.json`). A 2024 value is used only where the 2025
+  release has no value for that ZCTA and measure. `measure_value.release` records which
+  release each value came from, and `aggregate.min_year`/`year` give the data-year range.
+  Result: 32,520 ZCTAs have data (2,537 only from 2024; PA 1,787/1,833, KY 752/779); 28,074
+  values filled. The UI must label 2024-release values with their data year (2022, or
+  **2021 for BPHIGH**, which CDC only surveys every other year). Spot-check of 19102
+  (Philadelphia) matches the 2024 API exactly.
+- Phase 3 should still hide a state average with a very small `zcta_count`.
+- **FOODINSECU** is still missing for **CO, OR, PA and SD** in both releases (29,475 ZCTAs have
+  it). The US FOODINSECU average therefore covers fewer states than the other measures.
+- PR and the island areas are in the crosswalk but have no PLACES rows.
+- **US averages vs. BRFSS 2023** (measured before the 2024 fallback; with it the US values
+  move by at most 0.2 points) (`dttw-5yxu`, crude, Overall). Ours − BRFSS state values
+  weighted by our adult counts (same 48 states + DC): DIABETES 0.0, OBESITY +0.6, BPHIGH −0.3,
+  DEPRESSION +1.7, MHLTH +1.3, CSMOKING +1.7, LPA +0.8, ACCESS2 +0.2, CHECKUP −1.0. Three
+  measures are 1.3–1.7 points off: PLACES values are model-based small-area estimates, not
+  direct survey estimates, and ACCESS2 (ages 18–64) is weighted by all adults. Treat the US
+  figure as "average across ZIP-level estimates", not CDC's official national rate.
+  No public national comparator for FOODINSECU was found.
+
 ---
 
 ## Phase 2 — Live sources: NPI + FluView with cache (M)
@@ -215,7 +238,7 @@ Exit criteria = **MVP done**: every item in overview §9 checked off.
 ## Progress
 
 - [x] P0 Setup & fixtures
-- [ ] P1 PLACES ingest & aggregates
+- [x] P1 PLACES ingest & aggregates
 - [ ] P2 NPI + FluView with cache
 - [ ] P3 Snapshot builder & API
 - [ ] P4 Web UI + template summary

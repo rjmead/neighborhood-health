@@ -5,6 +5,13 @@
     "name": "CDC PLACES: ZCTA Data, 2025 release",
     "baseUrl": "https://data.cdc.gov/resource/",
     "datasetId": "qnzd-25i4",
+    "release": "2025",
+    "fallback": {
+      "$comment": "Fills (ZCTA, measure) pairs missing from the primary release, e.g. PA and KY, which the 2025 release lacks.",
+      "name": "CDC PLACES: ZCTA Data, 2024 release",
+      "datasetId": "4r2x-hcfq",
+      "release": "2024"
+    },
     "pageSize": 50000
   },
   "npi": {

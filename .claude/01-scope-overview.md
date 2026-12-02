@@ -37,7 +37,7 @@ current flu activity. An AI-written summary explains it in plain language.
 
 | Source | Use | Access | Checked |
 |---|---|---|---|
-| **CDC PLACES — ZCTA, 2025 release** (`data.cdc.gov` dataset `qnzd-25i4`, Socrata API) | 40 health measures per ZCTA (chronic disease, risk behaviors, prevention, uninsured rate), plus population | No key (an optional app token raises rate limits) | ✅ Works; 40 measures returned for 48104 |
+| **CDC PLACES — ZCTA, 2025 release** (`data.cdc.gov` dataset `qnzd-25i4`, Socrata API) | 40 health measures per ZCTA (chronic disease, risk behaviors, prevention, uninsured rate), plus population | No key (an optional app token raises rate limits) | ✅ Works; 40 measures returned for 48104. Has **no data for PA and KY** on our measures, so those are filled from the 2024 release (`4r2x-hcfq`, 2022 data; 2021 for blood pressure). |
 | **NPI Registry API** (`npiregistry.cms.hhs.gov/api/?version=2.1`) | Providers by `postal_code` + taxonomy | No key | ✅ Works |
 | **Delphi Epidata — FluView** (`api.delphi.cmu.edu/epidata/fluview`) | Weekly state flu-like-illness rate (ILI) | No key | ⚠️ **Retired for data after 2026-09-22** (deprecation and sunset headers; successor is Delphi's cast-api / epidata-etl, docs at `cmu-delphi.github.io/delphi-epidata/api/v5.html`). Ranges that start at or before epiweek 202638 still return current weeks; that's a loophole, not something to build on. **Decide in Phase 2.** |
 | **ZCTA → county crosswalk** (Census 2020 relationship file `tab20_zcta520_county20_natl.txt`; state = first 2 digits of the county FIPS) | Map ZIP to state; build state averages | Static file, no API | ✅ Downloads |

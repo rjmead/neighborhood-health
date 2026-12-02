@@ -1,0 +1,39 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { configDir } from './paths.js';
+
+export interface MeasureConfig {
+  measureid: string;
+  label: string;
+  group: string;
+  higherMeans: 'worse' | 'better';
+}
+
+export interface SourcesConfig {
+  userAgent: string;
+  requestTimeoutMs: number;
+  places: {
+    name: string;
+    baseUrl: string;
+    datasetId: string;
+    release: string;
+    pageSize: number;
+    fallback?: { name: string; datasetId: string; release: string };
+  };
+  npi: { name: string; baseUrl: string; pageLimit: number; cacheTtlSeconds: number };
+  fluview: { name: string; baseUrl: string; weeks: number; cacheTtlSeconds: number };
+  crosswalk: { name: string; url: string };
+  flags: { thresholdPercentagePoints: number };
+}
+
+function readJson<T>(file: string): T {
+  return JSON.parse(readFileSync(path.join(configDir, file), 'utf8')) as T;
+}
+
+export function loadMeasures(): MeasureConfig[] {
+  return readJson<{ measures: MeasureConfig[] }>('measures.json').measures;
+}
+
+export function loadSources(): SourcesConfig {
+  return readJson<SourcesConfig>('sources.json');
+}
