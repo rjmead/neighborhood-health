@@ -23,9 +23,8 @@ verification result for each ZIP.
 | `crosswalk-zips.txt` | Header + every crosswalk row for the 5 ZIPs (4 rows; 48106 has none). |
 | `places/<zip>.json` | Socrata rows for the 10 configured measures, `$where=locationname='<zip>' AND measureid in(...)`, ordered by `measureid`. Raw, untrimmed. |
 | `npi/<zip>.json` | NPI Registry `postal_code=<zip>&limit=200`, first page only. **Trimmed**: each result keeps `number`, `enumeration_type`, selected `basic` fields, `addresses` (purpose, city, state, postal_code, country), `practiceLocations`, `taxonomies` (code, desc, primary, state). Dropped: identifiers, other names, endpoints, street lines, phone/fax. Untrimmed pages are ~250 KB each. |
-| `fluview/<st>.json` | Delphi FluView for each needed state (KY, MI, MT, NY, TN). See the retirement note below. |
-| `fluview/<st>-retired-error.json` | The error the legacy FluView endpoint returns for a window entirely after its retirement cutoff (`result: -3`). |
-| `manifest.json` | Fetch time, per-ZIP verification, counts, missing measures, FluView epiweek ranges. |
+| `respiratory/<countyFips>.json` | CDC NSSP ED visit trajectories (`rdmq-nq56`): the latest 12 rows for the county, its state (`<ss>000`) and the US (`0`). Counties: each test ZIP's main county (26161, 30075, 36061, 47125) plus **42101 Philadelphia**. 36061 and 42101 are "Data Unavailable" at county level (state fallback cases). |
+| `manifest.json` | Fetch time, per-ZIP verification, counts, missing measures, main county, respiratory weeks. |
 
 ## Quirks worth knowing (for Phases 1–2)
 
@@ -36,9 +35,16 @@ verification result for each ZIP.
 - **NPI** `postal_code` search matches more than LOCATION addresses: for 10025 only 130 of 200
   results have a LOCATION address in the ZIP (others match via mailing address). LOCATION postal
   codes may be 5 or 9 digits. Phase 2 must filter on LOCATION.
-- **FluView**: the legacy `api.delphi.cmu.edu/epidata/fluview/` endpoint is **retired for data after
+- **NPI paging cap**: `skip` above 1000 is silently treated as 1000, so one search returns at
+  most 1,200 results. Phase 2 therefore searches per `taxonomy_description` (see
+  `config/taxonomy-groups.json`). The `npi/<zip>.json` fixtures are plain `postal_code` pages;
+  they're used to test classification and the LOCATION filter, not the search step.
+- **NSSP respiratory**: levels/trends are labels ("Low", "Increasing", "Data Unavailable",
+  "Limited Data", "Sparse"); `fips` is text; state rows have `fips` = state FIPS + `000`.
+- **FluView (removed)**: the legacy `api.delphi.cmu.edu/epidata/fluview/` endpoint is **retired for data after
   2026-09-22** (headers `deprecation`/`sunset`, successor linked from the response). A request whose
   epiweeks are *all* after the cutoff (e.g. the last 8 weeks, `202639-202648`) returns
   `result: -3`. A range that starts on or before epiweek `202638` still returns current data
   (through issue 202646). The script falls back to that and notes it in `_fixture.note`. NY data
   lags (latest issue 202645) and starts at 202640. Rate-limit headers show 60 requests per window.
+  Replaced by CDC NSSP; see `.claude/03-respiratory-data-decision.md`.

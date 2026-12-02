@@ -52,8 +52,8 @@ export function runIngest(db: Db, input: IngestInput): IngestSummary {
   const wanted = new Set(input.measureIds);
 
   const insertZcta = db.prepare(
-    `INSERT INTO zcta (zcta, state_fips, state, land_share, multi_state, has_places, population, pop18plus, lat, lon)
-     VALUES (@zcta, @stateFips, @state, @landShare, @multiState, @hasPlaces, @population, @pop18plus, @lat, @lon)`,
+    `INSERT INTO zcta (zcta, state_fips, state, county_fips, county_name, land_share, multi_state, has_places, population, pop18plus, lat, lon)
+     VALUES (@zcta, @stateFips, @state, @countyFips, @countyName, @landShare, @multiState, @hasPlaces, @population, @pop18plus, @lat, @lon)`,
   );
   const insertMeasure = db.prepare(
     `INSERT INTO measure_value (zcta, measure_id, value, ci_low, ci_high, year, release)
@@ -132,6 +132,8 @@ export function runIngest(db: Db, input: IngestInput): IngestSummary {
         zcta: a.zcta,
         stateFips: a.stateFips,
         state: a.state,
+        countyFips: a.countyFips,
+        countyName: a.countyName,
         landShare: a.landShare,
         multiState: a.multiState ? 1 : 0,
         hasPlaces: p ? 1 : 0,

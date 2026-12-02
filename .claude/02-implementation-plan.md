@@ -9,7 +9,7 @@ L ≈ a weekend).
 
 ```
 P0 Setup & fixtures ─► P1 PLACES ingest ─► P3 Snapshot API ─► P4 Web UI ─► P5 AI summary ─► P6 Hardening = MVP
-                       P2 NPI + Flu    ──┘
+                       P2 NPI + NSSP   ──┘
 ```
 P1 and P2 don't depend on each other and can be built in either order.
 
@@ -22,13 +22,13 @@ neighborhood-health/
 ├── .claude/                 planning docs (this folder)
 ├── config/
 │   ├── measures.json        the 10 measures, labels, "higher means"
-│   ├── taxonomy-groups.json NPI taxonomy codes → 6 provider groups
+│   ├── taxonomy-groups.json NPI search terms + taxonomy codes → 5 provider groups
 │   └── sources.json         dataset IDs, URLs, cache TTLs
 ├── data/                    SQLite DB + raw downloads (gitignored)
 ├── server/
 │   ├── src/
 │   │   ├── ingest/          PLACES + crosswalk loaders, aggregates
-│   │   ├── sources/         npi.ts, fluview.ts, cache.ts
+│   │   ├── sources/         npi.ts, respiratory.ts, cache.ts
 │   │   ├── snapshot/        facts builder, flag rules, ZIP validation
 │   │   ├── summary/         llm provider (fake | anthropic), prompt, validator, template
 │   │   └── api.ts           HTTP routes
@@ -111,11 +111,14 @@ Exit criteria
 
 ---
 
-## Phase 2 — Live sources: NPI + FluView with cache (M)
+## Phase 2 — Live sources: NPI + CDC respiratory trends with cache (M)
 
 **Goal:** normalized, cached access to the two on-demand sources.
 
 Tasks
+- **ZIP → county (Phase 1 addition):** store each ZCTA's main county on `zcta`
+  (`county_fips`, `county_name`: the county with the largest land share, from the crosswalk
+  already parsed in Phase 1). Re-run the ingest. Test with 42223 and a single-county ZIP.
 - `cache.ts`: SQLite table `cache(key, json, fetched_at, ttl)`, plus a polite fetch wrapper
   (timeout, 1 retry, User-Agent, at most N concurrent requests).
 - `npi.ts`: query by `postal_code` (5-digit; NPI also matches ZIP+4 prefixes). Count
@@ -123,16 +126,44 @@ Tasks
   API's cap, then report "N+". TTL 7 days.
 - `config/taxonomy-groups.json`: map NPI taxonomy codes/descriptions → Primary care,
   Specialists, Mental health, Dental, Pharmacy, Hospital / facility. Unknown → "Other".
-- `fluview.ts`: state ILI for the last 8 epiweeks (epiweek math via a small helper).
-  Trend = compare the latest 2 weeks with the prior 2 (rising / flat / falling). TTL 1 day.
-  Handle states missing from FluView (return "not available").
+- `respiratory.ts` (decision: [`03-respiratory-data-decision.md`](03-respiratory-data-decision.md)):
+  CDC NSSP trajectories, `data.cdc.gov` dataset `rdmq-nq56` (Socrata, no key). For the latest
+  `week_end`, fetch the row for the ZIP's `fips` (county), the state row
+  (`trend_source='State'`) and the US row. For each of flu, COVID and RSV return
+  `{ level, trend }` from `ed_flu_level`/`ed_trends_influenza` etc., plus `scope`
+  ("county" | "state"), `weekEnd` and the HSA name. If the county shows "Data Unavailable" or
+  "Limited Data", use the state row and set `scope: "state"`. TTL 1 day (data updates weekly).
+- Update `config/sources.json` (replace the `fluview` block) and re-capture fixtures for the
+  5 test ZIPs; remove the FluView fixtures.
 
 Tests
-- Run against fixtures: grouping, paging cap, epiweek math, trend rule, cache hit/miss/expiry.
+- Run against fixtures: NPI grouping and paging cap, county assignment, respiratory county →
+  state fallback (10025 and 19102 have no county data), cache hit/miss/expiry.
 
 Exit criteria
-- `npm run try:npi 48104` and `npm run try:flu MI` print sensible live output.
+- `npm run try:npi 48104` and `npm run try:resp 48104` print sensible live output.
 - All tests pass offline.
+
+**Phase 2 notes (2026-12-01)**
+- **NPI search:** the API silently treats any `skip` above 1000 as 1000, so one search tops
+  out at ~1,200 results. `npi.ts` therefore runs one `taxonomy_description` search per term in
+  `config/taxonomy-groups.json` (16 terms), dedupes by NPI number, keeps only providers whose
+  **practice (LOCATION)** address is in the ZIP, and classifies each by its **primary** taxonomy
+  code. A group is flagged `capped` ("N+") if any of its searches hit the cap.
+- **Specialists dropped:** counting them would need dozens of searches per ZIP. The page shows
+  5 groups: Hospitals, Mental health, Primary care, Dental, Pharmacies & pharmacists.
+- **Hospitals count organizations only:** a few individuals register with a hospital code.
+- **Counts are registrations, not capacity.** E.g. 48104 shows 845 mental-health providers:
+  mostly clinical social workers and psychologists (many register a private practice as an
+  organization too). The UI should say "registered providers with a practice address here".
+- **Speed:** uncached 0.5–1 s (16–23 requests, 4 at a time); cached instantly. TTL 7 days.
+- **Respiratory:** `respiratory.ts` makes one request per county (county + state + US rows),
+  falls back to the state **per illness**, and caches 1 day. Live check (week ending
+  2026-11-21): 48104 and 42223 county-level; 59317 flu county-level, COVID/RSV state;
+  10025 and 19102 state fallback. Note: when the scope is "state" the HSA name doesn't apply.
+- **ZIP → county:** `zcta.county_fips`/`county_name` = the county with the most land inside the
+  assigned state (42223 → Montgomery County, TN).
+- Manual checks: `npm run try:npi <zip>` / `npm run try:resp <zip>` (add `--fresh` to skip cache).
 
 ---
 
@@ -150,7 +181,7 @@ Tasks
   ≥ 3 age-linked measures lower than the state). Revisit when median age is available.
 - Assemble the facts JSON (shape in overview §8) with `sources[]` (name, year, URL).
 - `GET /api/snapshot/:zip` → facts JSON; `GET /api/health` → DB + ingest status.
-- Partial results: if NPI or FluView fails, return the rest with that section marked
+- Partial results: if NPI or the respiratory source fails, return the rest with that section marked
   `unavailable`.
 
 Tests
@@ -168,7 +199,7 @@ Exit criteria
 Tasks
 - Routes: `/` (ZIP search) and `/zip/:zip` (the snapshot; also gives shareable URLs for free).
 - Sections: header (ZIP, place, state, data year) · summary · measures table (ZIP / state / US
-  values with neutral arrows) · access to care · flu "right now" · sources & caveats.
+  values with neutral arrows) · access to care · flu/COVID/RSV "right now" (with "showing state" note on fallback) · sources & caveats.
 - **Template summary:** a rule-based paragraph built from the flags. It becomes the AI
   fallback in Phase 5.
 - Loading, `no_zcta`, not-found and partial-data states. Basic responsive layout.
@@ -239,7 +270,7 @@ Exit criteria = **MVP done**: every item in overview §9 checked off.
 
 - [x] P0 Setup & fixtures
 - [x] P1 PLACES ingest & aggregates
-- [ ] P2 NPI + FluView with cache
+- [x] P2 NPI + CDC respiratory trends with cache
 - [ ] P3 Snapshot builder & API
 - [ ] P4 Web UI + template summary
 - [ ] P5 AI summary + evals

@@ -4,7 +4,7 @@
  *
  *   npm run capture-fixtures
  *
- * Sources: CDC PLACES (Socrata), NPI Registry, Delphi FluView, Census ZCTA->county crosswalk.
+ * Sources: CDC PLACES (Socrata), NPI Registry, CDC NSSP respiratory trends, Census ZCTA->county crosswalk.
  * All public, no keys. Requests are sequential, with a timeout and a plain User-Agent.
  */
 import { existsSync } from 'node:fs';
@@ -49,7 +49,7 @@ interface SourcesConfig {
   requestTimeoutMs: number;
   places: { baseUrl: string; datasetId: string };
   npi: { baseUrl: string; pageLimit: number };
-  fluview: { baseUrl: string; weeks: number };
+  respiratory: { baseUrl: string; datasetId: string };
   crosswalk: { url: string };
 }
 interface MeasuresConfig {
@@ -82,23 +82,6 @@ async function fetchJson<T = unknown>(url: string): Promise<T> {
 async function writeJson(file: string, data: unknown): Promise<void> {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, JSON.stringify(data, null, 2) + '\n', 'utf8');
-}
-
-// ---------------------------------------------------------------- MMWR epiweeks
-
-/** MMWR epiweek (YYYYWW) for a date. Weeks run Sunday-Saturday; week 1 contains Jan 4. */
-function toEpiweek(d: Date): number {
-  const day = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
-  const weekStart = day - new Date(day).getUTCDay() * 86_400_000; // Sunday on/before
-  const year = new Date(weekStart + 3 * 86_400_000).getUTCFullYear(); // year of that week's Wednesday
-  const jan4 = Date.UTC(year, 0, 4);
-  const week1Start = jan4 - new Date(jan4).getUTCDay() * 86_400_000;
-  const week = Math.floor((weekStart - week1Start) / (7 * 86_400_000)) + 1;
-  return year * 100 + week;
-}
-
-function epiweekMinusWeeks(d: Date, weeks: number): number {
-  return toEpiweek(new Date(d.getTime() - weeks * 7 * 86_400_000));
 }
 
 // ---------------------------------------------------------------- crosswalk
@@ -166,7 +149,7 @@ async function main(): Promise<void> {
     userAgent: sources.userAgent,
     measures: MEASURE_IDS,
     zips: [] as unknown[],
-    fluview: [] as unknown[],
+    respiratory: [] as unknown[],
   };
   const failures: string[] = [];
 
@@ -187,7 +170,9 @@ async function main(): Promise<void> {
   await writeFile(path.join(FIXTURES, 'crosswalk-zips.txt'), [header, ...selectedRows].join('\n') + '\n', 'utf8');
 
   // 2. Per ZIP: PLACES + NPI, plus category verification.
-  const statesNeeded = new Set<string>();
+  // Main county per ZIP (most land) for the respiratory fixtures, plus Philadelphia (42101),
+  // a county CDC reports as "Data Unavailable" (tests the state fallback).
+  const countiesNeeded = new Set<string>(['42101']);
   for (const tz of TEST_ZIPS) {
     console.log(`ZIP ${tz.zip} (${tz.category})`);
     const cwRows = (rowsByZip.get(tz.zip) ?? []).map((l) => l.split('|'));
@@ -199,7 +184,8 @@ async function main(): Promise<void> {
     }));
     const crosswalkStates = [...new Set(counties.map((c) => c.state))];
     const states = crosswalkStates.length > 0 ? crosswalkStates : tz.uspsState ? [tz.uspsState] : [];
-    states.forEach((s) => statesNeeded.add(s));
+    const mainCounty = [...counties].sort((a, b) => b.areaLandPart - a.areaLandPart)[0];
+    if (mainCounty) countiesNeeded.add(mainCounty.countyGeoid);
 
     // PLACES: the 10 configured measures for this ZCTA.
     const placesParams = new URLSearchParams({
@@ -257,43 +243,32 @@ async function main(): Promise<void> {
         year: places[0]?.year ?? null,
       },
       npi: { resultCount: npiRaw.result_count ?? 0, withLocationAddressInZip: locationMatches },
-      fluviewStates: states,
+      states,
+      mainCounty: mainCounty?.countyGeoid ?? null,
     });
   }
 
-  // 3. FluView per state: last ~8 epiweeks.
-  const now = new Date();
-  const toWeek = toEpiweek(now);
-  const fromWeek = epiweekMinusWeeks(now, sources.fluview.weeks + 1);
-  // The legacy endpoint refuses ranges that lie entirely after its 2026-09-22 retirement cutoff
-  // (result -3). A range that starts on or before the cutoff week still returns everything.
-  const LAST_PRE_CUTOFF_EPIWEEK = 202638;
-  for (const st of [...statesNeeded].sort()) {
-    console.log(`FluView ${st}`);
-    const region = st.toLowerCase();
-    const url = `${sources.fluview.baseUrl}?regions=${region}&epiweeks=${fromWeek}-${toWeek}`;
-    const body = await fetchJson<{ result: number; message: string; epidata?: unknown[] }>(url);
-    let saved = body;
-    let usedUrl = url;
-    let note: string | undefined;
-    if (body.result === -3 && fromWeek > LAST_PRE_CUTOFF_EPIWEEK) {
-      await writeJson(path.join(FIXTURES, 'fluview', `${region}-retired-error.json`), { _fixture: { url, fetchedAt }, ...body });
-      usedUrl = `${sources.fluview.baseUrl}?regions=${region}&epiweeks=${LAST_PRE_CUTOFF_EPIWEEK}-${toWeek}`;
-      saved = await fetchJson(usedUrl);
-      note = `Requested ${fromWeek}-${toWeek} got result -3 (retired); re-requested from the last pre-cutoff epiweek.`;
-    }
-    await writeJson(path.join(FIXTURES, 'fluview', `${region}.json`), { _fixture: { url: usedUrl, fetchedAt, ...(note ? { note } : {}) }, ...saved });
-    const weeks = (saved.epidata ?? []) as { epiweek: number }[];
-    (manifest.fluview as unknown[]).push({
-      state: st,
-      result: saved.result,
-      message: saved.message,
-      rows: weeks.length,
-      firstEpiweek: weeks[0]?.epiweek ?? null,
-      lastEpiweek: weeks.at(-1)?.epiweek ?? null,
-      note,
+  // 3. CDC NSSP respiratory trends: latest weeks for each county + its state + the US.
+  for (const fips of [...countiesNeeded].sort()) {
+    console.log(`NSSP respiratory ${fips}`);
+    const stateFips = `${fips.slice(0, 2)}000`;
+    const params = new URLSearchParams({
+      $where: `fips in('${fips}','${stateFips}','0')`,
+      $order: 'week_end DESC',
+      $limit: '12',
     });
-    if (saved.result !== 1) failures.push(`FluView ${st}: result ${saved.result} ${saved.message}`);
+    const url = `${sources.respiratory.baseUrl}${sources.respiratory.datasetId}.json?${params}`;
+    const rows = await fetchJson<Record<string, string>[]>(url);
+    await writeJson(path.join(FIXTURES, 'respiratory', `${fips}.json`), { _fixture: { url, fetchedAt }, rows });
+    const latest = rows[0]?.week_end ?? null;
+    const county = rows.find((r) => r.fips === fips && r.week_end === latest);
+    (manifest.respiratory as unknown[]).push({
+      countyFips: fips,
+      rows: rows.length,
+      latestWeek: latest,
+      countyFluLevel: county?.ed_flu_level ?? null,
+    });
+    if (!rows.some((r) => r.fips === stateFips)) failures.push(`NSSP ${fips}: no state row`);
   }
 
   manifest.failures = failures;

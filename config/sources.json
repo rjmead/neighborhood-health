@@ -20,10 +20,10 @@
     "pageLimit": 200,
     "cacheTtlSeconds": 604800
   },
-  "fluview": {
-    "name": "Delphi Epidata: FluView (ILINet)",
-    "baseUrl": "https://api.delphi.cmu.edu/epidata/fluview/",
-    "weeks": 8,
+  "respiratory": {
+    "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
+    "baseUrl": "https://data.cdc.gov/resource/",
+    "datasetId": "rdmq-nq56",
     "cacheTtlSeconds": 86400
   },
   "crosswalk": {

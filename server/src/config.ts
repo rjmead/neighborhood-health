@@ -21,7 +21,7 @@ export interface SourcesConfig {
     fallback?: { name: string; datasetId: string; release: string };
   };
   npi: { name: string; baseUrl: string; pageLimit: number; cacheTtlSeconds: number };
-  fluview: { name: string; baseUrl: string; weeks: number; cacheTtlSeconds: number };
+  respiratory: { name: string; baseUrl: string; datasetId: string; cacheTtlSeconds: number };
   crosswalk: { name: string; url: string };
   flags: { thresholdPercentagePoints: number };
 }

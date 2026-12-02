@@ -1,7 +1,7 @@
 {
   "_fixture": {
     "url": "https://npiregistry.cms.hhs.gov/api/?version=2.1&postal_code=59317&limit=200",
-    "fetchedAt": "2026-12-02T00:25:02.166Z",
+    "fetchedAt": "2026-12-02T01:02:38.181Z",
     "trimmed": "Each result keeps only number, enumeration_type, selected basic fields, addresses (purpose/city/state/postal_code), practiceLocations, taxonomies (code/desc/primary/state). Dropped: identifiers, other_names, endpoints, street lines, phone/fax."
   },
   "result_count": 26,

@@ -13,8 +13,8 @@ const HEADER =
   '﻿OID_ZCTA5_20|GEOID_ZCTA5_20|NAMELSAD_ZCTA5_20|AREALAND_ZCTA5_20|AREAWATER_ZCTA5_20|MTFCC_ZCTA5_20|CLASSFP_ZCTA5_20|FUNCSTAT_ZCTA5_20|OID_COUNTY_20|GEOID_COUNTY_20|NAMELSAD_COUNTY_20|AREALAND_COUNTY_20|AREAWATER_COUNTY_20|MTFCC_COUNTY_20|CLASSFP_COUNTY_20|FUNCSTAT_COUNTY_20|AREALAND_PART|AREAWATER_PART';
 
 /** Builds a crosswalk line with only the columns the parser reads filled in. */
-function cw(zcta: string, county: string, land: number, water: number): string {
-  return `1|${zcta}|||||||1|${county}|||||||${land}|${water}`;
+function cw(zcta: string, county: string, land: number, water: number, countyName = `County ${county}`): string {
+  return `1|${zcta}|||||||1|${county}|${countyName}||||||${land}|${water}`;
 }
 
 describe('parseCrosswalk', () => {
@@ -49,6 +49,13 @@ ${cw('48104', '26161', 10, 0)}`);
     const map = parseCrosswalk([HEADER, cw('11111', '21001', 30, 0), cw('11111', '21003', 30, 0), cw('11111', '47001', 50, 0)].join('\n'));
     expect(map.get('11111')).toMatchObject({ state: 'KY', multiState: true });
     expect(map.get('11111')!.landShare).toBeCloseTo(60 / 110, 9);
+    // County land tie inside KY -> lowest county GEOID; TN's bigger county is not eligible.
+    expect(map.get('11111')).toMatchObject({ countyFips: '21001', countyName: 'County 21001' });
+  });
+
+  it('picks the main county by largest land within the assigned state', () => {
+    const map = parseCrosswalk([HEADER, cw('55555', '26001', 10, 0), cw('55555', '26003', 70, 0), cw('55555', '26005', 20, 0)].join('\n'));
+    expect(map.get('55555')).toMatchObject({ state: 'MI', countyFips: '26003', countyName: 'County 26003', multiState: false });
   });
 
   it('breaks land ties by water area, then by lowest FIPS', () => {
@@ -91,7 +98,7 @@ describe('places helpers', () => {
 describe('computeAggregates (weighted mean)', () => {
   function seed(db: Db): void {
     const z = db.prepare(
-      "INSERT INTO zcta (zcta, state_fips, state, land_share, multi_state, has_places, pop18plus) VALUES (?, ?, ?, 1, 0, 1, ?)",
+      "INSERT INTO zcta (zcta, state_fips, state, county_fips, county_name, land_share, multi_state, has_places, pop18plus) VALUES (?, ?, ?, '', '', 1, 0, 1, ?)",
     );
     z.run('00001', '26', 'MI', 100);
     z.run('00002', '26', 'MI', 300);
@@ -160,6 +167,11 @@ describe('runIngest on the Phase 0 fixtures', () => {
     expect(ms42223).toHaveLength(9);
     expect(ms42223).not.toContain('FOODINSECU');
     expect(db.prepare("SELECT state, multi_state FROM zcta WHERE zcta = '42223'").get()).toEqual({ state: 'TN', multi_state: 1 });
+    // Main county is picked within the assigned state.
+    expect(db.prepare("SELECT county_fips, county_name FROM zcta WHERE zcta = '42223'").get())
+      .toEqual({ county_fips: '47125', county_name: 'Montgomery County' });
+    expect(db.prepare("SELECT county_fips, county_name FROM zcta WHERE zcta = '48104'").get())
+      .toEqual({ county_fips: '26161', county_name: 'Washtenaw County' });
 
     // 48106 has no ZCTA.
     expect(db.prepare("SELECT 1 FROM zcta WHERE zcta = '48106'").get()).toBeUndefined();

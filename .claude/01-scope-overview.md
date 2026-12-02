@@ -9,7 +9,7 @@ Next doc: [`02-implementation-plan.md`](02-implementation-plan.md)
 
 Enter a US ZIP code. Get a one-page health profile of that area: key health measures
 compared with the state and the nation, how many healthcare providers are nearby, and
-current flu activity. An AI-written summary explains it in plain language.
+current flu, COVID and RSV activity. An AI-written summary explains it in plain language.
 
 ## 2. Who it's for
 
@@ -26,8 +26,10 @@ current flu activity. An AI-written summary explains it in plain language.
    - **Health measures** (about 10 chosen from CDC PLACES' 40): ZIP value, state average,
      US average, with a simple "higher / similar / lower" indicator.
    - **Access to care:** count of providers in the ZIP by broad type (primary care,
-     specialists, mental health, dentists, pharmacies, hospitals).
-   - **Right now:** state flu-like-illness level and recent trend.
+     mental health, dental, pharmacies & pharmacists, hospitals). Specialists are not counted
+     (see Phase 2 notes in the plan).
+   - **Right now:** flu, COVID and RSV activity for the ZIP's county (CDC's level and trend),
+     falling back to the state when county data is unavailable.
    - **AI summary:** 1–2 short paragraphs saying what stands out and what doesn't,
      plus a fixed note that this is not medical advice.
    - **Sources & caveats:** data year, the "modeled estimate" caveat, links to each source.
@@ -39,7 +41,8 @@ current flu activity. An AI-written summary explains it in plain language.
 |---|---|---|---|
 | **CDC PLACES — ZCTA, 2025 release** (`data.cdc.gov` dataset `qnzd-25i4`, Socrata API) | 40 health measures per ZCTA (chronic disease, risk behaviors, prevention, uninsured rate), plus population | No key (an optional app token raises rate limits) | ✅ Works; 40 measures returned for 48104. Has **no data for PA and KY** on our measures, so those are filled from the 2024 release (`4r2x-hcfq`, 2022 data; 2021 for blood pressure). |
 | **NPI Registry API** (`npiregistry.cms.hhs.gov/api/?version=2.1`) | Providers by `postal_code` + taxonomy | No key | ✅ Works |
-| **Delphi Epidata — FluView** (`api.delphi.cmu.edu/epidata/fluview`) | Weekly state flu-like-illness rate (ILI) | No key | ⚠️ **Retired for data after 2026-09-22** (deprecation and sunset headers; successor is Delphi's cast-api / epidata-etl, docs at `cmu-delphi.github.io/delphi-epidata/api/v5.html`). Ranges that start at or before epiweek 202638 still return current weeks; that's a loophole, not something to build on. **Decide in Phase 2.** |
+| **CDC NSSP ED Visit Trajectories** (`data.cdc.gov` dataset `rdmq-nq56`, Socrata API) | Weekly flu, COVID and RSV activity **level** and **trend**, by county (via Health Service Area), state and US | No key | ✅ Works (week ending 2026-11-21). About 25% of counties are "Data Unavailable" (incl. NYC, Philadelphia); state rows always have values. Chosen in [`03-respiratory-data-decision.md`](03-respiratory-data-decision.md) |
+| ~~Delphi Epidata — FluView~~ | Weekly state flu-like-illness rate | No key | ❌ **Retired** for data after 2026-09-22. Replaced by the CDC NSSP row above |
 | **ZCTA → county crosswalk** (Census 2020 relationship file `tab20_zcta520_county20_natl.txt`; state = first 2 digits of the county FIPS) | Map ZIP to state; build state averages | Static file, no API | ✅ Downloads |
 | ~~Census ACS API~~ | Income and insurance context | **Now requires a free key** | ❌ Redirects to `missing_key.html`. **Deferred** (PLACES already has uninsured rate) |
 
@@ -57,7 +60,8 @@ current flu activity. An AI-written summary explains it in plain language.
 - **Volume:** about 1.17M rows (≈ 32k ZCTAs × 40 measures). Ingest in pages, once.
 - **NPI counts are registrations, not capacity.** Mailing vs. practice address matters (use
   the practice LOCATION address). Some providers register a ZIP they don't practice in.
-- **The flu data is state-level only**, so label it that way.
+- **Respiratory data is county-level only where CDC has it.** When it falls back to the state,
+  the UI must say so. CDC's levels and trends are labels, not numbers; we show them as-is.
 
 ## 5. Scope
 
@@ -65,8 +69,8 @@ current flu activity. An AI-written summary explains it in plain language.
 - ZIP lookup → snapshot page (§3).
 - About 10 curated PLACES measures, with state and US comparisons. State and US averages
   are computed by us, population-weighted across ZCTAs.
-- Provider counts by about 6 broad categories (from the NPI taxonomy codes).
-- State flu-like-illness level and 4–8 week trend.
+- Provider counts in 5 broad groups (from each provider's primary NPI taxonomy code).
+- Flu, COVID and RSV level + trend for the ZIP's main county, with state fallback (CDC NSSP).
 - AI summary: the model gets **computed facts only** and explains them. It does no math
   and invents no numbers.
 - Local cache (SQLite) so repeat lookups are fast and the public APIs aren't hammered.
@@ -97,14 +101,14 @@ User ZIP ──► API server ──► snapshot builder ──► facts JSON �
                                │      ▲                          (Claude Haiku;
                      on-demand │      │ cache (SQLite, TTL)       fake by default)
                                ▼      │
-                    NPI Registry  +  Delphi FluView
+                    NPI Registry  +  CDC NSSP trends
 ```
 
 Key design rules:
 1. **Code computes, AI explains.** All comparisons and flags are decided by code; the model
    receives a small facts JSON and writes prose only.
 2. **Bulk data is ingested, live data is cached.** PLACES (updated yearly) is loaded once.
-   NPI and FluView are fetched on demand and cached (about 7 days for NPI, 1 day for flu).
+   NPI and NSSP trends are fetched on demand and cached (about 7 days for NPI, 1 day for NSSP).
 3. **Every number on screen traces to a source + year.**
 
 ## 7. Proposed stack
@@ -119,7 +123,7 @@ Same as the Job-Search project, so the patterns carry over:
 ## 8. AI workflow details
 
 - **Input:** facts JSON, e.g. `{zip, state, dataYear, measures:[{name, zip, state, us,
-  ciLow, ciHigh, flag:"higher"|"similar"|"lower"}], providers:{...}, flu:{level, trend}}`.
+  ciLow, ciHigh, flag:"higher"|"similar"|"lower"}], providers:{...}, respiratory:{scope:"county"|"state", flu:{level, trend}, covid:{...}, rsv:{...}}}`.
 - **Output:** 2 short paragraphs + up to 3 "stand-out" bullets. The disclaimer is fixed in the
   UI, not generated.
 - **Guardrails:** the prompt forbids new numbers, advice and causal claims ("because…");
@@ -142,7 +146,7 @@ Same as the Job-Search project, so the patterns carry over:
 | Risk | Mitigation |
 |---|---|
 | Federal datasets moved or removed (this happened in 2025) | Ingest PLACES to SQLite and keep the raw download; pin the dataset ID in config |
-| NPI API paging limits (max 200/page, ~1,200 per query) | Query per taxonomy group; show "1,200+" when capped |
+| NPI API paging limits (max 200/page; `skip` above 1000 is silently ignored, so ~1,200 per query) | Search per taxonomy term; show "N+" when a search hits the cap |
 | Taxonomy → "primary care" mapping is fuzzy | Small hand-made mapping table; document it in the UI |
 | AI overstates small differences | Code decides the flags; the model only sees the flags |
 | Socrata rate limits | Bulk ingest once; register a free app token later if needed |

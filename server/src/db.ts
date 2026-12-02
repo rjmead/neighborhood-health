@@ -11,6 +11,8 @@ CREATE TABLE IF NOT EXISTS zcta (
   zcta        TEXT PRIMARY KEY,
   state_fips  TEXT NOT NULL,
   state       TEXT NOT NULL,          -- USPS abbreviation, e.g. MI
+  county_fips TEXT NOT NULL,          -- main county (most land, within the assigned state), e.g. 26161
+  county_name TEXT NOT NULL,          -- e.g. Washtenaw County
   land_share  REAL NOT NULL,          -- share of the ZCTA's land in the assigned state (1 = all)
   multi_state INTEGER NOT NULL,       -- 1 if the ZCTA has land in more than one state
   has_places  INTEGER NOT NULL DEFAULT 0,
@@ -44,6 +46,14 @@ CREATE TABLE IF NOT EXISTS aggregate (
   PRIMARY KEY (scope, scope_id, measure_id)
 );
 
+-- Responses from on-demand sources (NPI, CDC respiratory trends). Not touched by the ingest.
+CREATE TABLE IF NOT EXISTS cache (
+  key         TEXT PRIMARY KEY,
+  json        TEXT NOT NULL,
+  fetched_at  INTEGER NOT NULL,       -- epoch milliseconds
+  ttl_seconds INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS ingest_run (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   dataset_id  TEXT NOT NULL,
@@ -57,6 +67,7 @@ CREATE TABLE IF NOT EXISTS ingest_run (
 /** Columns added after the first schema. If an older DB lacks them, drop the data tables:
  *  everything in them is rebuilt by `npm run ingest`. */
 const REQUIRED_COLUMNS: Record<string, string[]> = {
+  zcta: ['county_fips'],
   measure_value: ['release'],
   aggregate: ['min_year'],
 };

@@ -1,0 +1,49 @@
+{
+  "$comment": [
+    "Provider groups for the 'Access to care' section (NPI Registry).",
+    "searchTerms: NPI `taxonomy_description` searches run per ZIP (prefix match; '*' is a wildcard).",
+    "  Searching by group keeps each query under the API's ~1,200-result cap (skip > 1000 is ignored).",
+    "codePrefixes: a provider is counted in the FIRST group whose prefix matches its PRIMARY NUCC",
+    "  taxonomy code, no matter which search found it. Groups are checked in this file's order.",
+    "Specialists are not counted: covering them needs dozens of searches per ZIP (decision 2026-12-01)."
+  ],
+  "groups": [
+    {
+      "id": "hospital",
+      "label": "Hospitals",
+      "$comment": "Organizations only: a few individuals register with a hospital code by mistake.",
+      "organizationsOnly": true,
+      "searchTerms": ["General Acute Care Hospital", "Hospital"],
+      "codePrefixes": ["282N", "282E", "281P", "2843", "283X", "283Q", "2865"]
+    },
+    {
+      "id": "mental_health",
+      "label": "Mental health",
+      "searchTerms": ["Psych*", "Counselor", "Social Worker", "Marriage & Family Therapist"],
+      "codePrefixes": ["2084P08", "2084A0401X", "103T", "101Y", "1041C", "106H", "363LP0808X", "364SP08", "261QM08"]
+    },
+    {
+      "id": "primary_care",
+      "label": "Primary care",
+      "searchTerms": ["Family Medicine", "Internal Medicine", "Pediatrics", "General Practice", "Nurse Practitioner", "Physician Assistant", "Primary Care"],
+      "codePrefixes": [
+        "207Q", "207R00000X", "207RG0300X", "208000000X", "208D00000X",
+        "363L00000X", "363LF0000X", "363LP0200X", "363LA2200X", "363LP2300X", "363LG0600X",
+        "363A00000X", "363AM0700X",
+        "261QP2300X", "261QF0400X", "261QR1300X"
+      ]
+    },
+    {
+      "id": "dental",
+      "label": "Dental",
+      "searchTerms": ["Dent*"],
+      "codePrefixes": ["122", "124Q", "125", "261QD0000X"]
+    },
+    {
+      "id": "pharmacy",
+      "label": "Pharmacies & pharmacists",
+      "searchTerms": ["Pharmacy", "Pharmacist"],
+      "codePrefixes": ["3336", "1835"]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-02T00:25:02.166Z",
+  "fetchedAt": "2026-12-02T01:02:38.181Z",
   "userAgent": "neighborhood-health-dev/0.1",
   "measures": [
     "DIABETES",
@@ -44,9 +44,10 @@
         "resultCount": 200,
         "withLocationAddressInZip": 130
       },
-      "fluviewStates": [
+      "states": [
         "NY"
-      ]
+      ],
+      "mainCounty": "36061"
     },
     {
       "zip": "59317",
@@ -78,9 +79,10 @@
         "resultCount": 26,
         "withLocationAddressInZip": 24
       },
-      "fluviewStates": [
+      "states": [
         "MT"
-      ]
+      ],
+      "mainCounty": "30075"
     },
     {
       "zip": "48104",
@@ -112,9 +114,10 @@
         "resultCount": 200,
         "withLocationAddressInZip": 152
       },
-      "fluviewStates": [
+      "states": [
         "MI"
-      ]
+      ],
+      "mainCounty": "26161"
     },
     {
       "zip": "42223",
@@ -155,10 +158,11 @@
         "resultCount": 200,
         "withLocationAddressInZip": 171
       },
-      "fluviewStates": [
+      "states": [
         "KY",
         "TN"
-      ]
+      ],
+      "mainCounty": "47125"
     },
     {
       "zip": "48106",
@@ -193,56 +197,42 @@
         "resultCount": 200,
         "withLocationAddressInZip": 54
       },
-      "fluviewStates": [
+      "states": [
         "MI"
-      ]
+      ],
+      "mainCounty": null
     }
   ],
-  "fluview": [
+  "respiratory": [
     {
-      "state": "KY",
-      "result": 1,
-      "message": "success",
-      "rows": 9,
-      "firstEpiweek": 202638,
-      "lastEpiweek": 202646,
-      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+      "countyFips": "26161",
+      "rows": 12,
+      "latestWeek": "2026-11-21T00:00:00.000",
+      "countyFluLevel": "Low"
     },
     {
-      "state": "MI",
-      "result": 1,
-      "message": "success",
-      "rows": 9,
-      "firstEpiweek": 202638,
-      "lastEpiweek": 202646,
-      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+      "countyFips": "30075",
+      "rows": 12,
+      "latestWeek": "2026-11-21T00:00:00.000",
+      "countyFluLevel": "Very Low"
     },
     {
-      "state": "MT",
-      "result": 1,
-      "message": "success",
-      "rows": 9,
-      "firstEpiweek": 202638,
-      "lastEpiweek": 202646,
-      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+      "countyFips": "36061",
+      "rows": 12,
+      "latestWeek": "2026-11-21T00:00:00.000",
+      "countyFluLevel": "Data Unavailable"
     },
     {
-      "state": "NY",
-      "result": 1,
-      "message": "success",
-      "rows": 6,
-      "firstEpiweek": 202640,
-      "lastEpiweek": 202645,
-      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+      "countyFips": "42101",
+      "rows": 12,
+      "latestWeek": "2026-11-21T00:00:00.000",
+      "countyFluLevel": "Data Unavailable"
     },
     {
-      "state": "TN",
-      "result": 1,
-      "message": "success",
-      "rows": 9,
-      "firstEpiweek": 202638,
-      "lastEpiweek": 202646,
-      "note": "Requested 202639-202648 got result -3 (retired); re-requested from the last pre-cutoff epiweek."
+      "countyFips": "47125",
+      "rows": 12,
+      "latestWeek": "2026-11-21T00:00:00.000",
+      "countyFluLevel": "High"
     }
   ],
   "failures": []
