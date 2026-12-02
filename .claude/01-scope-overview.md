@@ -1,6 +1,6 @@
 # Neighborhood Health Snapshot — MVP Scope Overview
 
-Status: **Approved** · Created 2026-12-01 · Decisions recorded 2026-12-01 (§12)
+Status: **MVP complete** (Phases 0–6; live AI eval pending) · Created 2026-12-01 · Decisions recorded 2026-12-01 (§12)
 Next doc: [`02-implementation-plan.md`](02-implementation-plan.md)
 
 ---
@@ -41,7 +41,7 @@ current flu, COVID and RSV activity. An AI-written summary explains it in plain 
 |---|---|---|---|
 | **CDC PLACES — ZCTA, 2025 release** (`data.cdc.gov` dataset `qnzd-25i4`, Socrata API) | 40 health measures per ZCTA (chronic disease, risk behaviors, prevention, uninsured rate), plus population | No key (an optional app token raises rate limits) | ✅ Works; 40 measures returned for 48104. Has **no data for PA and KY** on our measures, so those are filled from the 2024 release (`4r2x-hcfq`, 2022 data; 2021 for blood pressure). |
 | **NPI Registry API** (`npiregistry.cms.hhs.gov/api/?version=2.1`) | Providers by `postal_code` + taxonomy | No key | ✅ Works |
-| **CDC NSSP ED Visit Trajectories** (`data.cdc.gov` dataset `rdmq-nq56`, Socrata API) | Weekly flu, COVID and RSV activity **level** and **trend**, by county (via Health Service Area), state and US | No key | ✅ Works (week ending 2026-11-21). About 25% of counties are "Data Unavailable" (incl. NYC, Philadelphia); state rows always have values. Chosen in [`03-respiratory-data-decision.md`](03-respiratory-data-decision.md) |
+| **CDC NSSP ED Visit Trajectories** (`data.cdc.gov` dataset `rdmq-nq56`, Socrata API) | Weekly flu, COVID and RSV activity **level** and **trend**, by county (via Health Service Area), state and US | No key | ✅ Works (week ending 2026-11-21). About 25% of counties are "Data Unavailable" (incl. NYC, Philadelphia); state rows always have values (no rows for Puerto Rico). `fips` is numeric (Alaska = `2000`). Chosen in [`03-respiratory-data-decision.md`](03-respiratory-data-decision.md) |
 | ~~Delphi Epidata — FluView~~ | Weekly state flu-like-illness rate | No key | ❌ **Retired** for data after 2026-09-22. Replaced by the CDC NSSP row above |
 | **ZCTA → county crosswalk** (Census 2020 relationship file `tab20_zcta520_county20_natl.txt`; state = first 2 digits of the county FIPS) | Map ZIP to state; build state averages | Static file, no API | ✅ Downloads |
 | ~~Census ACS API~~ | Income and insurance context | **Now requires a free key** | ❌ Redirects to `missing_key.html`. **Deferred** (PLACES already has uninsured rate) |
@@ -135,11 +135,16 @@ Same as the Job-Search project, so the patterns carry over:
 
 ## 9. MVP success criteria
 
-- Any valid ZCTA returns a snapshot in < 2 s when cached, < 6 s when not.
-- Non-ZCTA / invalid ZIPs give a clear message, not an error.
-- Every displayed number matches the source data (spot-checked for 5 ZIPs).
-- AI summaries pass the eval set with zero invented numbers.
-- Runs fully offline in fake-LLM mode (for development and tests).
+- [x] Any valid ZCTA returns a snapshot in < 2 s when cached, < 6 s when not (measured: cached
+  2–25 ms; uncached median 0.6 s, max 1.3 s over 18 ZCTAs).
+- [x] Non-ZCTA / invalid ZIPs give a clear message, not an error (also a fresh clone before the
+  first ingest: 503 "run `npm run ingest`").
+- [x] Every displayed number matches the source data (spot-checked for 5 ZIPs, 0 mismatches).
+- [x] AI summaries pass the eval set with zero invented numbers (fake mode; the live run awaits
+  the go-ahead).
+- [x] Runs fully offline in fake-LLM mode (for development and tests).
+
+Evidence: Phase 6 notes in [`02-implementation-plan.md`](02-implementation-plan.md).
 
 ## 10. Risks
 

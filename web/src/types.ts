@@ -14,8 +14,3 @@ export type {
   SnapshotSummary,
   SourceRef,
 } from '../../server/src/snapshot/types';
-
-/** Error bodies from GET /api/snapshot/:zip (400 / 404). */
-export type SnapshotError =
-  | { status: 'invalid'; message: string }
-  | { status: 'no_zcta'; zip: string; message: string };

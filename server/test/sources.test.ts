@@ -13,7 +13,7 @@ import {
   practicesIn,
   type NpiResult,
 } from '../src/sources/npi.js';
-import { getRespiratoryActivity, respiratoryUrl, summarizeRespiratory, type NsspRow } from '../src/sources/respiratory.js';
+import { getRespiratoryActivity, normalizeFips, respiratoryUrl, summarizeRespiratory, type NsspRow } from '../src/sources/respiratory.js';
 
 const fixtures = fileURLToPath(new URL('./fixtures/', import.meta.url));
 const readFixture = <T>(rel: string): T => JSON.parse(readFileSync(path.join(fixtures, rel), 'utf8')) as T;
@@ -191,6 +191,26 @@ describe('respiratory (CDC NSSP)', () => {
         expect(r.illnesses[i].level).not.toBe('Data Unavailable');
       }
     }
+  });
+
+  it('matches CDC rows whose numeric fips lost the leading zero (AK, AZ, CA, ...)', () => {
+    // Real shape (week ending 2026-11-21): Alaska's state row is fips "2000", Yukon-Koyukuk "2290".
+    const week = '2026-11-21T00:00:00.000';
+    const r = summarizeRespiratory(
+      [
+        { week_end: week, fips: '0', ed_flu_level: 'Moderate', ed_trends_influenza: 'Increasing' },
+        { week_end: week, fips: '2000', trend_source: 'State', ed_flu_level: 'Moderate', ed_trends_influenza: 'Increasing', ed_covid_level: 'Low', ed_trends_covid: 'No Change', ed_rsv_level: 'Low', ed_trends_rsv: 'Increasing' },
+        { week_end: week, fips: '2290', trend_source: 'HSA', hsa: 'Fairbanks North Star Borough, AK', ed_flu_level: 'Data Unavailable', ed_trends_influenza: 'Data Unavailable' },
+      ],
+      '02290',
+    )!;
+    expect(r).not.toBeNull();
+    expect(r.illnesses.flu).toEqual({ level: 'Moderate', trend: 'Increasing', scope: 'state' });
+    expect(r.illnesses.covid).toEqual({ level: 'Low', trend: 'No Change', scope: 'state' });
+    expect(r.us?.flu.level).toBe('Moderate');
+    expect(normalizeFips('2290')).toBe('02290');
+    expect(normalizeFips('0')).toBe('0');
+    expect(normalizeFips('26161')).toBe('26161');
   });
 
   it('falls back per illness (each illness picks county or state on its own)', () => {

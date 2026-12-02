@@ -24,6 +24,8 @@ export async function fetchSnapshot(zip: string, signal?: AbortSignal): Promise<
   const b = body as { status?: string; message?: string; zip?: string } | null;
   if (res.status === 400 && b?.status === 'invalid') return { status: 'invalid', message: b.message ?? 'Enter a 5-digit US ZIP code.' };
   if (res.status === 404 && b?.status === 'no_zcta') return { status: 'no_zcta', zip: b.zip ?? zip, message: b.message ?? '' };
+  // Fresh clone: the server is up but `npm run ingest` hasn't been run. Show its instructions.
+  if (res.status === 503 && b?.status === 'not_ingested' && b.message) return { status: 'error', message: b.message };
   if (res.ok && body && typeof body === 'object' && 'measures' in body) return { status: 'ok', facts: body as SnapshotFacts };
   return { status: 'error', message: `The server returned an error (HTTP ${res.status}). Please try again.` };
 }

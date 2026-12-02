@@ -57,6 +57,15 @@ function activity(row: NsspRow | undefined, illness: Illness): Activity {
 }
 
 /**
+ * `fips` is a number column in rdmq-nq56, so CDC returns it without leading zeros: Alaska's state
+ * row is "2000" and Yukon-Koyukuk is "2290", not "02000"/"02290". Pad back to 5 digits ("0" = US).
+ */
+export function normalizeFips(fips: string | undefined): string {
+  const f = (fips ?? '').trim();
+  return f === '0' || f === '' ? f : f.padStart(5, '0');
+}
+
+/**
  * Pure step: picks the latest week among the rows, then per illness uses the county value when
  * usable, otherwise the state value. Returns null when no rows exist for the state at all.
  */
@@ -65,9 +74,9 @@ export function summarizeRespiratory(rows: readonly NsspRow[], countyFips: strin
   const weekEnd = rows.reduce((max, r) => ((r.week_end ?? '') > max ? (r.week_end ?? '') : max), '');
   if (!weekEnd) return null;
   const week = rows.filter((r) => r.week_end === weekEnd);
-  const county = week.find((r) => r.fips === countyFips);
-  const state = week.find((r) => r.fips === stateFips);
-  const us = week.find((r) => r.fips === '0');
+  const county = week.find((r) => normalizeFips(r.fips) === countyFips);
+  const state = week.find((r) => normalizeFips(r.fips) === stateFips);
+  const us = week.find((r) => normalizeFips(r.fips) === '0');
   if (!county && !state) return null;
 
   const illnesses = Object.fromEntries(
@@ -119,5 +128,6 @@ export async function getRespiratoryActivity(countyFips: string, deps: Respirato
     return summarizeRespiratory(rows, countyFips);
   };
   if (!deps.cache) return { value: await run(), fetchedAt: new Date(), fromCache: false };
-  return deps.cache.getOrFetch(`resp:v1:${countyFips}`, cfg.cacheTtlSeconds, run);
+  // v2: v1 entries for states with a leading-zero FIPS (AL, AK, AZ, AR, CA, CO, CT) were wrongly null.
+  return deps.cache.getOrFetch(`resp:v2:${countyFips}`, cfg.cacheTtlSeconds, run);
 }

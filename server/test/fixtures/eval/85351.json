@@ -1,6 +1,6 @@
 {
   "zip": "85351",
-  "capturedAt": "2026-12-02T01:44:25.097Z",
+  "capturedAt": "2026-12-02T02:01:08.872Z",
   "status": "ok",
   "facts": {
     "schemaVersion": 1,
@@ -376,8 +376,43 @@
       "note": "Registered providers with a practice address in this ZIP (NPI Registry). These are registrations, not capacity: some providers register an address they rarely practice at, and one person or organization can appear in several places. \"capped\" means the count is a lower bound (\"N+\")."
     },
     "respiratory": {
-      "status": "unavailable",
-      "error": "CDC has no respiratory activity data for Maricopa County or AZ."
+      "status": "ok",
+      "weekEnd": "2026-11-21",
+      "fetchedAt": "2026-12-02T02:01:08.870Z",
+      "county": "Maricopa County",
+      "hsa": null,
+      "illnesses": {
+        "flu": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing",
+          "scope": "state"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "No Change",
+          "scope": "state"
+        }
+      },
+      "us": {
+        "flu": {
+          "level": "Moderate",
+          "trend": "Increasing"
+        },
+        "covid": {
+          "level": "Low",
+          "trend": "Increasing"
+        },
+        "rsv": {
+          "level": "Low",
+          "trend": "Increasing"
+        }
+      },
+      "note": "County data unavailable for Maricopa County; showing AZ statewide activity. CDC's levels and trends are labels based on emergency department visits, not case counts."
     },
     "caveats": [
       "PLACES values are modeled estimates (crude prevalence among adults, not age-adjusted) with confidence intervals, not counts.",
@@ -403,9 +438,9 @@
       {
         "name": "CDC NSSP Emergency Department Visit Trajectories (flu, COVID-19, RSV)",
         "url": "https://data.cdc.gov/d/rdmq-nq56",
-        "period": "unavailable"
+        "period": "week ending 2026-11-21"
       }
     ],
-    "generatedAt": "2026-12-02T01:44:25.097Z"
+    "generatedAt": "2026-12-02T02:01:08.871Z"
   }
 }

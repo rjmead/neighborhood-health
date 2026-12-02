@@ -348,7 +348,7 @@ Exit criteria
   85351 (Sun City) retirement, 78521 (Brownsville, 41.6% uninsured, High flu), 60623 (Chicago), 94110 (SF),
   57770 (Pine Ridge, rural), 38646 (Marks MS, rural, Very High flu). Facts captured once with
   `npm run eval:capture -w server` (real DB + public NPI/NSSP, 2026-12-02). CDC NSSP has no rows for AZ and CA,
-  so 85351/94110 have respiratory `unavailable`. Top-measure check: the flagged measure with the largest
+  so 85351/94110 have respiratory `unavailable`. **(Wrong: a leading-zero FIPS bug, fixed in Phase 6; both re-captured.)** Top-measure check: the flagged measure with the largest
   |difference|; it counts as mentioned if the text contains its label or a term from `MEASURE_TERMS` in
   `server/src/eval/checks.ts`. Hard checks must be 100%; topMeasure/ageCaveat/statewide ≥ 90%.
 - **Pending (needs the user's go-ahead): the live eval run**, `npm run eval -- --live` with a real key in `.env`.
@@ -366,6 +366,46 @@ Tasks
 - Delete dead code; confirm `.env` and `data/` stay out of git.
 
 Exit criteria = **MVP done**: every item in overview §9 checked off.
+
+**Phase 6 notes (2026-12-01)**
+
+MVP checklist (overview §9):
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Snapshot < 2 s cached, < 6 s uncached | ✅ | Built server (`server/dist`, `API_PORT=5411`). **Uncached**, NPI + respiratory cache rows deleted first, 18 ZCTAs in 17 states, sequential: **median 0.58 s, max 1.27 s, none over 6 s**. Slowest: 10065 Upper East Side 1.27 s (30 NPI requests, 2,243 providers), 43215 Columbus 1.09 s (31 requests, mental health capped), 02139 Cambridge 1.01 s; rural ZIPs 0.34–0.42 s (16 requests). **Cached**: 2–3 ms (first request after start 23 ms). `/summary` (fake) 3–5 ms; one 1.1 s outlier on 59317 with `latencyMs: 0`, not reproducible (most likely SQLite lock contention with the dev server sharing the DB). No fix needed. |
+| 2 | Invalid / non-ZCTA ZIPs give a clear message | ✅ | Both endpoints: `12ab`, `1234`, `123456` → 400 `invalid` ("Enter a 5-digit US ZIP code, e.g. 48104."); `00000`, `48106`, `99999` → 404 `no_zcta` with the PO-box explanation. Web (headless Edge DOM): "Check the ZIP code … is not a 5-digit US ZIP code" / "No neighborhood data for this ZIP code". **Fresh clone** (tracked files copied to a temp dir, no `data/`, no `.env`): the server starts, `/api/health` → `db.ready:false` + "run `npm run ingest`", snapshot and summary routes → **503 `not_ingested`** (new; before Phase 6 every ZIP looked like `no_zcta`), web shows that message. Tests in `health.test.ts` and `web/src/api.test.ts`. |
+| 3 | Every displayed number matches the source (5 ZIPs) | ✅ | 48104, 10025, 59317, 42223, 19102 vs fresh source queries: **PLACES** value + CI + year equal a fresh query of the release each value came from (48 values; 42223 FOODINSECU and all of 19102 from 2024 `4r2x-hcfq`, and the 2025 release confirmed empty for those); **state/US averages** equal `aggregate` (rounded) and an independent weighted-mean recompute from `measure_value` × `pop18plus` (99 checks); 19102 FOODINSECU state average correctly hidden with a note; **respiratory** level/trend/scope equal a fresh `rdmq-nq56` query (15); **providers** equal an independent NPI recount with the same 16 terms and rules (25 group counts, cap flags too; 97 requests). **Rendered page** (headless Edge `--dump-dom` against the dev server) shows the same values, CIs, averages, differences, provider totals, respiratory labels and population as the facts JSON (292 checks). 0 mismatches. |
+| 4 | AI summaries pass the eval with zero invented numbers | ✅ fake mode; ⏳ live run pending the user's approval (`npm run eval -- --live`, est. ~$0.007) | `npm run eval`: 14/14 pass every hard check (unknownNumbers 14/14), topMeasure 12/12, ageCaveat 3/3, statewide 8/8, 0 retries, 0 fallbacks. |
+| 5 | Runs fully offline in fake-LLM mode | ✅ | `server/test/setup/no-network.ts` (Vitest `setupFiles`) replaces `fetch` and blocks outbound TCP for the whole server suite; all tests pass with it, and a test proves a real fetch is rejected. Web tests stub `fetch`. `npm run eval` run with a Node `--import` preload that blocks `fetch`/TCP: 0 network attempts (the only socket was tsx's local IPC pipe), eval passed. |
+
+Other changes and findings
+- **Bug fixed: respiratory data missing for AL, AK, AZ, AR, CA, CO, CT.** `rdmq-nq56.fips` is a
+  number column, so CDC returns `2000` (Alaska) / `2290` (Yukon-Koyukuk), not `02000`/`02290`;
+  the row matching compared strings and found nothing. The Phase 5 note "CDC NSSP has no rows for
+  AZ and CA" was this bug. `normalizeFips` pads back to 5 digits; cache key bumped to `resp:v2`;
+  eval fixtures 85351 (AZ) and 94110 (CA) re-captured (both now statewide respiratory; eval still
+  14/14). Found while checking 99701 (Fairbanks) in the timing run. PR (72) truly has no rows.
+- **`npm run refresh`** (`server/src/ingest/refresh.ts`): (1) searches the Socrata catalog
+  (`api.us.socrata.com/api/catalog/v1`, domain data.cdc.gov, "PLACES ZCTA") and reports PLACES
+  ZCTA releases newer than the pinned one, whether CDC updated the pinned dataset after the last
+  ingest, or whether it disappeared; it never switches; (2) re-downloads the pinned release(s)
+  (`--refresh`) and re-ingests; (3) deletes expired cache rows. `--check` only reports. The
+  ingest CLI logic moved to `ingest/pipeline.ts` (shared by `ingest` and `refresh`). Parsing in
+  `ingest/releases.ts`, tested against a captured catalog response
+  (`server/test/fixtures/catalog/places-zcta.json`). The regex accepts both "ZCTA Data, 2025
+  release" and "ZCTA Data 2024 release" and skips the "GIS Friendly Format" tables. Current
+  catalog: newest ZCTA release is 2025 (`qnzd-25i4`), so nothing newer.
+- **Dead code:** `SnapshotError` (web, unused). `tsc --noUnusedLocals --noUnusedParameters` was
+  already clean; every other export is used. No FluView/epiweek code remained; the fixtures README
+  text was updated. `scripts/capture-fixtures.ts` is current (PLACES, NPI, NSSP) and kept; it
+  gained `-- --out <dir>` and was verified by capturing into a temp dir.
+- **Hygiene:** `git ls-files` has no `.env`, `data/`, `node_modules` or `dist/`; `.gitignore`
+  covers all four. The API key is only passed to the SDK; no log line prints it (the startup log
+  has mode/model/effort only).
+- **Ingest download measured:** one 50k-row PLACES page = 13 MB in 12.5 s; 13 pages + crosswalk
+  ≈ 160 MB, so a first ingest takes about 3–5 minutes.
+- README rewritten for a fresh clone.
 
 ---
 
@@ -396,4 +436,4 @@ Exit criteria = **MVP done**: every item in overview §9 checked off.
 - [x] P3 Snapshot builder & API
 - [x] P4 Web UI + template summary
 - [x] P5 AI summary + evals (fake mode; live eval run pending the user's go-ahead)
-- [ ] P6 Hardening — MVP done
+- [x] P6 Hardening — MVP done (live eval run still pending the user's go-ahead)

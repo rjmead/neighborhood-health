@@ -1,8 +1,8 @@
 # Test fixtures
 
 Real API responses captured by `npm run capture-fixtures` (`scripts/capture-fixtures.ts`)
-on 2026-12-01 (epiweek 202648). Tests use these so they run offline. Re-running the script
-overwrites them with fresh data; `manifest.json` records what was fetched and the
+on 2026-12-01. Tests use these so they run offline (the server's Vitest setup blocks real network
+access). Re-running the script overwrites them with fresh data (`-- --out <dir>` writes elsewhere); `manifest.json` records what was fetched and the
 verification result for each ZIP.
 
 ## The 5 test ZIPs
@@ -24,6 +24,8 @@ verification result for each ZIP.
 | `places/<zip>.json` | Socrata rows for the 10 configured measures, `$where=locationname='<zip>' AND measureid in(...)`, ordered by `measureid`. Raw, untrimmed. |
 | `npi/<zip>.json` | NPI Registry `postal_code=<zip>&limit=200`, first page only. **Trimmed**: each result keeps `number`, `enumeration_type`, selected `basic` fields, `addresses` (purpose, city, state, postal_code, country), `practiceLocations`, `taxonomies` (code, desc, primary, state). Dropped: identifiers, other names, endpoints, street lines, phone/fax. Untrimmed pages are ~250 KB each. |
 | `respiratory/<countyFips>.json` | CDC NSSP ED visit trajectories (`rdmq-nq56`): the latest 12 rows for the county, its state (`<ss>000`) and the US (`0`). Counties: each test ZIP's main county (26161, 30075, 36061, 47125) plus **42101 Philadelphia**. 36061 and 42101 are "Data Unavailable" at county level (state fallback cases). |
+| `catalog/places-zcta.json` | Socrata catalog search for "PLACES ZCTA" on data.cdc.gov (captured by hand 2026-12-02, trimmed to id/name/dates). Used by the `npm run refresh` release-detection tests. |
+| `eval/<zip>.json` | Facts JSON for the 15 eval ZIPs (`npm run eval:capture -w server`). |
 | `manifest.json` | Fetch time, per-ZIP verification, counts, missing measures, main county, respiratory weeks. |
 
 ## Quirks worth knowing (for Phases 1–2)
@@ -41,7 +43,7 @@ verification result for each ZIP.
   they're used to test classification and the LOCATION filter, not the search step.
 - **NSSP respiratory**: levels/trends are labels ("Low", "Increasing", "Data Unavailable",
   "Limited Data", "Sparse"); `fips` is text; state rows have `fips` = state FIPS + `000`.
-- **FluView (removed)**: the legacy `api.delphi.cmu.edu/epidata/fluview/` endpoint is **retired for data after
+- **FluView (historical, no longer used)**: the legacy `api.delphi.cmu.edu/epidata/fluview/` endpoint is **retired for data after
   2026-09-22** (headers `deprecation`/`sunset`, successor linked from the response). A request whose
   epiweeks are *all* after the cutoff (e.g. the last 8 weeks, `202639-202648`) returns
   `result: -3`. A range that starts on or before epiweek `202638` still returns current data

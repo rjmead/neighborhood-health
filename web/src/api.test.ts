@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { fetchSummary, isSummary } from './api';
+import { fetchSnapshot, fetchSummary, isSummary } from './api';
 import { summaryLabel } from './format';
 
 const ai = { source: 'ai', paragraphs: ['Some text.'], highlights: ['One'] };
@@ -50,6 +50,20 @@ describe('fetchSummary (the AI summary swap)', () => {
       throw new DOMException('aborted', 'AbortError');
     });
     await expect(fetchSummary('48104', ctrl.signal)).rejects.toThrow();
+  });
+});
+
+describe('fetchSnapshot page states', () => {
+  it('maps 400 / 404 / 503 (not ingested) / other errors', async () => {
+    stubFetch(async () => Response.json({ status: 'invalid', message: 'Enter a 5-digit US ZIP code, e.g. 48104.' }, { status: 400 }));
+    expect(await fetchSnapshot('1234')).toEqual({ status: 'invalid', message: 'Enter a 5-digit US ZIP code, e.g. 48104.' });
+    stubFetch(async () => Response.json({ status: 'no_zcta', zip: '48106', message: 'No ZCTA.' }, { status: 404 }));
+    expect(await fetchSnapshot('48106')).toEqual({ status: 'no_zcta', zip: '48106', message: 'No ZCTA.' });
+    const msg = 'The health database is empty: run `npm run ingest` once.';
+    stubFetch(async () => Response.json({ status: 'not_ingested', message: msg }, { status: 503 }));
+    expect(await fetchSnapshot('48104')).toEqual({ status: 'error', message: msg });
+    stubFetch(async () => new Response('Bad Gateway', { status: 502 }));
+    expect(await fetchSnapshot('48104')).toEqual({ status: 'error', message: 'The server returned an error (HTTP 502). Please try again.' });
   });
 });
 

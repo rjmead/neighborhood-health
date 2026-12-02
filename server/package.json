@@ -14,7 +14,8 @@
     "try:npi": "tsx src/cli/try-source.ts npi",
     "try:resp": "tsx src/cli/try-source.ts resp",
     "eval": "tsx src/eval/run.ts",
-    "eval:capture": "tsx src/eval/capture.ts"
+    "eval:capture": "tsx src/eval/capture.ts",
+    "refresh": "tsx src/ingest/refresh.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

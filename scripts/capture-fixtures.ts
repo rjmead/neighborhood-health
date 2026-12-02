@@ -2,7 +2,8 @@
  * Captures real API responses for a small set of test ZIPs into server/test/fixtures/,
  * so later phases can be built and tested offline.
  *
- *   npm run capture-fixtures
+ *   npm run capture-fixtures                  # overwrites server/test/fixtures/ (snapshot tests may then need -u)
+ *   npm run capture-fixtures -- --out <dir>   # writes somewhere else, e.g. to compare with the committed fixtures
  *
  * Sources: CDC PLACES (Socrata), NPI Registry, CDC NSSP respiratory trends, Census ZCTA->county crosswalk.
  * All public, no keys. Requests are sequential, with a timeout and a plain User-Agent.
@@ -13,7 +14,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const FIXTURES = path.join(ROOT, 'server', 'test', 'fixtures');
+const outIdx = process.argv.indexOf('--out');
+const FIXTURES = outIdx > 0 && process.argv[outIdx + 1] ? path.resolve(process.argv[outIdx + 1]!) : path.join(ROOT, 'server', 'test', 'fixtures');
 const RAW_DIR = path.join(ROOT, 'data', 'raw');
 
 type Category = 'urban' | 'rural' | 'college-town' | 'cross-state' | 'no-zcta';
@@ -278,7 +280,7 @@ async function main(): Promise<void> {
     console.error('\nVerification problems:\n  ' + failures.join('\n  '));
     process.exitCode = 1;
   } else {
-    console.log(`\nDone. Fixtures in ${path.relative(ROOT, FIXTURES)}`);
+    console.log(`\nDone. Fixtures in ${FIXTURES}`);
   }
 }
 

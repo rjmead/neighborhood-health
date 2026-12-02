@@ -14,6 +14,7 @@
     "build": "npm run build -w server && npm run build -w web",
     "typecheck": "npm run typecheck -w server && npm run typecheck -w web && tsc -p tsconfig.scripts.json",
     "ingest": "npm run ingest -w server",
+    "refresh": "npm run refresh -w server --",
     "capture-fixtures": "tsx scripts/capture-fixtures.ts",
     "try:npi": "npm run try:npi -w server --",
     "try:resp": "npm run try:resp -w server --",

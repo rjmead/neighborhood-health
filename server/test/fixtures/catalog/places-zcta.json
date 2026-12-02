@@ -1,0 +1,210 @@
+{
+  "_fixture": {
+    "url": "https://api.us.socrata.com/api/catalog/v1?domains=data.cdc.gov&search_context=data.cdc.gov&q=PLACES%20ZCTA&only=dataset&limit=50",
+    "fetchedAt": "2026-12-02T01:55:36.496Z",
+    "trimmed": "Each result keeps resource.{id,name,updatedAt,data_updated_at} only."
+  },
+  "resultSetSize": 25,
+  "results": [
+    {
+      "resource": {
+        "id": "kee5-23sr",
+        "name": "PLACES: ZCTA Data (GIS Friendly Format), 2025 release",
+        "updatedAt": "2026-09-22T23:53:55.000Z",
+        "data_updated_at": "2025-12-04T10:37:20.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "c7b2-4ecy",
+        "name": "PLACES: ZCTA Data (GIS Friendly Format), 2023 release",
+        "updatedAt": "2026-09-23T00:15:32.000Z",
+        "data_updated_at": "2024-07-10T13:34:06.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "c76y-7pzg",
+        "name": "PLACES: ZCTA Data (GIS Friendly Format), 2022 release",
+        "updatedAt": "2026-09-22T22:40:52.000Z",
+        "data_updated_at": "2023-06-15T18:41:42.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "bdsk-unrd",
+        "name": "PLACES: ZCTA Data (GIS Friendly Format), 2020 release",
+        "updatedAt": "2026-09-23T00:09:04.000Z",
+        "data_updated_at": "2021-10-07T17:42:24.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "9xb7-9z99",
+        "name": "PLACES: ZCTA Data (GIS Friendly Format), 2021 release",
+        "updatedAt": "2026-09-22T23:23:23.000Z",
+        "data_updated_at": "2022-10-04T12:26:06.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "6jwg-4k37",
+        "name": "PLACES: ZCTA Data (GIS Friendly Format), 2024 release",
+        "updatedAt": "2026-09-22T23:52:35.000Z",
+        "data_updated_at": "2025-09-11T12:50:48.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "qnzd-25i4",
+        "name": "PLACES: Local Data for Better Health, ZCTA Data, 2025 release",
+        "updatedAt": "2026-09-22T23:02:16.000Z",
+        "data_updated_at": "2025-12-12T16:09:22.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "gd4x-jyhw",
+        "name": "PLACES: Local Data for Better Health, ZCTA Data 2022 release",
+        "updatedAt": "2026-09-22T22:41:45.000Z",
+        "data_updated_at": "2023-06-15T18:47:48.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "s85h-9xpy",
+        "name": "PLACES: Local Data for Better Health, ZCTA Data 2021 release",
+        "updatedAt": "2026-09-22T23:00:53.000Z",
+        "data_updated_at": "2022-10-04T12:39:35.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "9umn-c3jf",
+        "name": "PLACES: Local Data for Better Health, ZCTA Data 2023 release",
+        "updatedAt": "2026-09-22T23:21:29.000Z",
+        "data_updated_at": "2024-07-10T13:21:42.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "fbbf-hgkc",
+        "name": "PLACES: Local Data for Better Health, ZCTA Data 2020 release",
+        "updatedAt": "2026-09-22T23:19:26.000Z",
+        "data_updated_at": "2021-10-07T16:56:03.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "bumh-rgsq",
+        "name": "Non-Medical Factor Measures for ZCTA, ACS 2017-2021",
+        "updatedAt": "2026-09-23T00:09:10.000Z",
+        "data_updated_at": "2023-10-26T13:37:02.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "4r2x-hcfq",
+        "name": "PLACES: Local Data for Better Health, ZCTA Data 2024 release",
+        "updatedAt": "2026-09-22T22:58:26.000Z",
+        "data_updated_at": "2025-09-11T13:11:42.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "pqpp-u99h",
+        "name": "PLACES: Local Data for Better Health, County Data 2021 release",
+        "updatedAt": "2026-09-22T23:49:46.000Z",
+        "data_updated_at": "2022-10-04T12:24:59.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "q8xq-ygsk",
+        "name": "PLACES: Local Data for Better Health, Place Data 2020 release",
+        "updatedAt": "2026-09-23T00:12:11.000Z",
+        "data_updated_at": "2021-10-07T16:39:57.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "dv4u-3x3q",
+        "name": "PLACES: Local Data for Better Health, County Data 2020 release",
+        "updatedAt": "2026-09-22T23:24:04.000Z",
+        "data_updated_at": "2021-10-07T18:18:28.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "q8ig-wwk9",
+        "name": "PLACES: Local Data for Better Health, Place Data 2021 release",
+        "updatedAt": "2026-09-22T22:40:30.000Z",
+        "data_updated_at": "2022-10-04T12:45:34.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "4ai3-zynv",
+        "name": "PLACES: Local Data for Better Health, Census Tract Data 2020 release",
+        "updatedAt": "2026-09-23T00:15:24.000Z",
+        "data_updated_at": "2021-10-07T15:52:25.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "373s-ayzu",
+        "name": "PLACES: Local Data for Better Health, Census Tract Data 2021 release",
+        "updatedAt": "2026-09-22T22:38:08.000Z",
+        "data_updated_at": "2022-10-04T12:33:25.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "ib3w-k9rq",
+        "name": "PLACES: Census Tract Data (GIS Friendly Format), 2020 release",
+        "updatedAt": "2026-09-23T00:09:24.000Z",
+        "data_updated_at": "2021-10-07T17:24:02.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "mb5y-ytti",
+        "name": "PLACES: Census Tract Data (GIS Friendly Format), 2021 release",
+        "updatedAt": "2026-09-23T00:13:00.000Z",
+        "data_updated_at": "2022-10-04T12:35:10.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "cj8b-94cj",
+        "name": "PLACES: Place Data (GIS Friendly Format), 2021 release",
+        "updatedAt": "2026-09-22T22:38:02.000Z",
+        "data_updated_at": "2022-10-04T12:48:00.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "ndzg-9nmv",
+        "name": "PLACES: Place Data (GIS Friendly Format), 2020 release",
+        "updatedAt": "2026-09-22T22:38:58.000Z",
+        "data_updated_at": "2021-10-07T16:16:39.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "mssc-ksj7",
+        "name": "PLACES: County Data (GIS Friendly Format), 2020 release",
+        "updatedAt": "2026-09-22T23:04:43.000Z",
+        "data_updated_at": "2021-10-07T13:41:21.000Z"
+      }
+    },
+    {
+      "resource": {
+        "id": "kmvs-jkvx",
+        "name": "PLACES: County Data (GIS Friendly Format), 2021 release",
+        "updatedAt": "2026-09-22T22:44:35.000Z",
+        "data_updated_at": "2022-10-04T12:36:48.000Z"
+      }
+    }
+  ]
+}

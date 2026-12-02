@@ -20,7 +20,7 @@ if (!['npi', 'resp'].includes(kind ?? '') || !/^\d{5}$/.test(zip ?? '')) {
 const db = openDb();
 const cache = new Cache(db);
 const sources = loadSources();
-if (fresh) db.prepare('DELETE FROM cache WHERE key = ? OR key LIKE ?').run(`npi:v2:${zip}`, 'resp:v1:%');
+if (fresh) db.prepare('DELETE FROM cache WHERE key = ? OR key LIKE ?').run(`npi:v2:${zip}`, 'resp:%');
 
 const t0 = Date.now();
 if (kind === 'npi') {

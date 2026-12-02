@@ -20,6 +20,16 @@ export interface AppDeps {
   llm?: LlmProvider;
 }
 
+/** Returned (HTTP 503) by the snapshot routes while the DB has no ZCTAs, e.g. on a fresh clone. */
+export const NOT_INGESTED_MESSAGE =
+  'The health database is empty: run `npm run ingest` once (it downloads CDC PLACES and the Census crosswalk, ' +
+  'about 160 MB, and takes a few minutes), then try again.';
+
+/** True once `npm run ingest` has loaded the ZCTA table. */
+export function isIngested(db: Db): boolean {
+  return (db.prepare('SELECT EXISTS (SELECT 1 FROM zcta) AS n').get() as { n: number }).n === 1;
+}
+
 /** Builds the Fastify app with all routes registered. Does not start listening. */
 export function buildApp(deps: AppDeps, opts: FastifyServerOptions = {}): FastifyInstance {
   const app = Fastify(opts);
@@ -43,9 +53,10 @@ export function buildApp(deps: AppDeps, opts: FastifyServerOptions = {}): Fastif
         .prepare('SELECT COUNT(*) AS total, COALESCE(SUM(has_places), 0) AS withPlaces FROM zcta')
         .get() as { total: number; withPlaces: number };
       const cacheEntries = (db.prepare('SELECT COUNT(*) AS n FROM cache').get() as { n: number }).n;
+      const ready = z.total > 0;
       return {
         ok: true,
-        db: { ok: true },
+        db: { ok: true, ready, ...(ready ? {} : { message: NOT_INGESTED_MESSAGE }) },
         ingest: latest
           ? { datasetId: latest.dataset_id, release: latest.release, rows: latest.rows, zctas: latest.zctas, finishedAt: latest.finished_at }
           : null,
@@ -59,6 +70,14 @@ export function buildApp(deps: AppDeps, opts: FastifyServerOptions = {}): Fastif
 
   const snapshot = (zip: string) =>
     buildSnapshot(zip, { db, sources, measures, cache, fetchJson: deps.fetchJson, ...deps.snapshot });
+
+  // Before the first ingest every ZIP would look like "no ZCTA"; say what is actually wrong instead.
+  // Checked per request (one indexed lookup), so running the ingest needs no server restart.
+  app.addHook('preHandler', async (req, reply) => {
+    if (req.routeOptions.url?.startsWith('/api/snapshot/') && !isIngested(db)) {
+      return reply.code(503).send({ status: 'not_ingested', message: NOT_INGESTED_MESSAGE });
+    }
+  });
 
   // Fast: always carries the template summary. The page swaps in the AI summary from the route below.
   app.get<{ Params: { zip: string } }>('/api/snapshot/:zip', async (req, reply) => {
