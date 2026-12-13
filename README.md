@@ -44,6 +44,21 @@ snapshot routes answer **503** with "run `npm run ingest`", and the web page sho
 `.env` is optional. Copy `.env.example` to `.env` to change settings; the defaults are fake LLM
 mode and API port 5401.
 
+## Deploying to Vercel
+
+`vercel.json` sets this up; pushing to the connected branch is enough.
+
+- **Project settings:** Root Directory must be the repo root (empty). No environment variables are needed.
+- **Build:** runs the ingest (downloads ~160 MB every deploy), deletes `data/raw` so it isn't
+  bundled with the function, then builds. Because of that delete, don't run `vercel build` locally
+  unless you don't mind downloading the raw files again.
+- **API:** `api/index.js` serves every `/api/*` route with the same Fastify app, with
+  `data/health.db` bundled. `/zip/*` is rewritten to `index.html`.
+- **Writes are temporary:** each instance copies the DB to `/tmp`, so the NPI / CDC / summary
+  cache and the `llm_call` log are lost when the instance is recycled.
+- **Data updates** only happen when you redeploy.
+- Leave `LLM_MODE` unset: the site is public, and live mode costs money per uncached ZIP.
+
 ## Commands
 
 | Command | What it does |
