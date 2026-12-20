@@ -34,8 +34,11 @@ export function App() {
         )}
       </main>
       <footer className="site-footer">
-        <div className="container">
-          Data: CDC PLACES, CMS NPI Registry, CDC NSSP, US Census. Not medical advice.
+        <div className="container site-footer__inner">
+          <span>Data: CDC PLACES, CMS NPI Registry, CDC NSSP, US Census. Not medical advice.</span>
+          <a href="https://github.com/rjmead/neighborhood-health" target="_blank" rel="noopener noreferrer">
+            Source on GitHub
+          </a>
         </div>
       </footer>
     </>
